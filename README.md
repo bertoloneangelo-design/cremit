@@ -2,7 +2,7 @@
 
 Mimmo è una web app per la scuola secondaria che mostra, passo dopo passo, come un modello linguistico elabora un messaggio: tokenizzazione, vettori, attenzione ed estrazione probabilistica di ogni token.
 
-Indirizzo dopo la pubblicazione su GitHub Pages: `https://bertoloneangelo-design.github.io/cremit/mimmo/`
+Indirizzo: `https://bertoloneangelo-design.github.io/cremit/mimmo/`
 
 ## Contenuto
 
