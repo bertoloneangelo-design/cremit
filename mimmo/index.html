@@ -168,6 +168,7 @@ main{flex:1;overflow-y:auto;overflow-x:clip}
 .ans{white-space:pre-wrap;font-size:16.5px;line-height:1.7;min-height:1.6em}
 .gt{border-radius:3px;transition:background .3s}
 .gt.new{background:var(--mag-t);box-shadow:inset 0 -2px 0 var(--mag)}
+.done .gt.bivio:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .done .gt.bivio{text-decoration:underline dotted var(--orange) 2px;text-underline-offset:4px;cursor:pointer}
 .done .gt.bivio:hover,.gt.cur{background:var(--orange-t)}
 .gt.forced{background:var(--blue-t);box-shadow:inset 0 -2px 0 var(--blue)}
@@ -275,11 +276,15 @@ textarea::placeholder{color:#6B7586}
 textarea:focus-visible{outline:none}
 .brow{display:flex;align-items:center;gap:6px}
 .grow{flex:1}
+.stopb{border-color:var(--ln2);min-height:40px}
+.stopb[hidden]{display:none}
+.stopb:hover{border-color:var(--navy)}
 .send{width:40px;height:40px;border-radius:10px;border:0;background:var(--navy);color:#fff;display:grid;place-items:center}
 .send:disabled{opacity:.3;cursor:default}
 .disc{font-size:12.5px;color:var(--mu);text-align:center;margin:8px 0 0}
 .pop{position:absolute;bottom:calc(100% - 30px);left:0;z-index:5;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;width:min(360px,100%);box-shadow:0 8px 28px rgba(22,34,54,.12);display:flex;flex-direction:column;gap:10px}
 .pop[hidden]{display:none}
+.pop{overflow-y:auto;overscroll-behavior:contain}
 .pop label{display:flex;flex-direction:column;font-size:14px;color:var(--mu)}
 .pop label b{color:var(--ink);font:500 14px var(--mono)}
 .pop label small{font-size:12.5px}
@@ -392,19 +397,19 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 </fieldset>
 <label for="temp">Temperatura <b id="tv"></b><input type="range" id="temp" min="0.1" max="2" step="0.1" value="0.8"><small>bassa: risposte prevedibili · alta: risposte varie e meno precise</small></label>
 <label for="topk">Top-k <b id="kv"></b><input type="range" id="topk" min="1" max="10" step="1" value="5"><small>quanti candidati partecipano all'estrazione</small></label>
-<label for="spd">Velocità <b id="sv"></b><input type="range" id="spd" min="0" max="3" step="1" value="1"></label>
+<label for="spd">Velocità <b id="sv"></b><input type="range" id="spd" min="0" max="3" step="1" value="2"></label>
 <label class="ck"><input type="checkbox" id="showp" checked> Mostra cosa succede dentro il modello</label>
 <label class="ck"><input type="checkbox" id="stepm"> Passo passo (avanzo io con «Continua»)</label>
 </div>
 <form class="box" id="f">
 <textarea id="q" rows="1" placeholder="Scrivi un messaggio a Mimmo" aria-label="Messaggio"></textarea>
-<div class="brow"><button type="button" class="gh" id="parB" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Parametri</button><span class="grow"></span><button class="send" id="send" type="submit" aria-label="Invia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+<div class="brow"><button type="button" class="gh" id="parB" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Parametri</button><span class="grow"></span><button class="gh stopb" id="stop" type="button" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" rx="2" fill="currentColor"/></svg>Ferma</button><button class="send" id="send" type="submit" aria-label="Invia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 </form>
 <p class="disc">Mimmo è un modello in miniatura costruito per mostrare come lavora un modello linguistico. Non è una persona: le risposte sono simulate e possono essere imprecise.</p>
 </div></footer>
 </div>
 
-<div class="fork" id="fork" hidden role="dialog" aria-label="Alternative a questo passo"></div>
+<div class="fork" id="fork" hidden role="dialog" aria-label="Alternative a questo passo" tabindex="-1"></div>
 
 <div class="ov" id="ovc" hidden><div class="dlg cr" role="dialog" aria-modal="true" aria-labelledby="crT">
 <button class="gh x" type="button" data-close>Chiudi</button>
@@ -467,7 +472,7 @@ const TOPICS=[
 {n:'Temperatura',c:1,a:"La temperatura controlla quanto [55:rischio|45:oso] nella scelta del token successivo. Con una temperatura bassa scelgo quasi sempre il token più probabile e il testo è [60:prevedibile|40:ripetitivo]. Con una temperatura alta provo anche token meno probabili: il testo diventa più [55:vario|45:creativo], ma anche meno preciso. [50:Prova a cambiarla nei parametri e rigenera la risposta.|50:Puoi provarla tu: cambia la temperatura e chiedimelo di nuovo.]"},
 {n:'Errori',c:4,a:"Posso sbagliare perché scelgo il testo più probabile, non il testo [60:verificato|40:vero]. Una risposta può [55:sembrare sicura|45:suonare convincente] ed essere falsa: [60:questo fenomeno si chiama|40:in questo caso si parla di] allucinazione. Per questo [55:conviene sempre|45:è importante] controllare le fonti."},
 {n:'Attenzione',c:2,a:"L'attenzione mi permette di capire quali token del prompt contano di più per scegliere il token successivo. Ogni token [60:guarda|40:osserva] gli altri e dà a ciascuno un peso diverso. Così le parole [55:importanti|45:decisive] ricevono più peso del resto."},
-{n:'Capitale',c:3,a:"La capitale dell'Italia è Roma. [50:È anche la città più popolosa del paese|50:È la città più grande del paese] e ospita il Parlamento. [55:Lo scrivo perché|45:Rispondo così perché], nei testi che ho visto, dopo queste parole il token Roma è [70:di gran lunga|30:nettamente] il più probabile."},
+{n:'Capitale',c:3,a:"La capitale dell'Italia è Roma. [50:È anche la città più popolosa del paese|50:È la città più grande del paese] e ospita il Parlamento. [55:Lo scrivo perché|45:Rispondo così perché], nei testi usati per costruirmi, dopo queste parole il token Roma è [70:di gran lunga|30:nettamente] il più probabile."},
 {n:'Saluti',c:6,a:"[50:Ciao!|30:Ciao, piacere!|20:Salve!] Mi chiamo Mimmo, ma non sono una persona: scelgo parole a caso, guidato dalla probabilità. Sono un modello linguistico in miniatura, [55:costruito per mostrarti come funziono|45:pensato per farti vedere cosa succede dentro di me]. [55:Scrivimi una domanda|45:Fammi una domanda] e guarda come trasformo il tuo testo in token, vettori e probabilità."}
 ];
 const FALLT={a:"[55:Su questo argomento so molto poco|45:Di questo argomento non so quasi nulla]: sono un modello piccolissimo, con poche frasi di addestramento. Un modello vero ha visto [60:moltissimi|40:enormi quantità di] testi, ma anche lui risponde allo stesso modo: sceglie un token alla volta, in base alla probabilità. [50:Prova a chiedermi che cos'è un token.|50:Prova a chiedermi come faccio a rispondere.]"};
@@ -614,10 +619,12 @@ function predict(st,T,K,forced){
 const store={get(k,d){try{return localStorage.getItem('minimo-'+k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem('minimo-'+k,v)}catch(e){}}};
 const temp=$('#temp'),topk=$('#topk'),spd=$('#spd'),stepm=$('#stepm'),showp=$('#showp');
 const SPD=[[1.7,'lenta'],[1,'media'],[.5,'veloce'],[.15,'rapidissima']];
-temp.value=store.get('t','0.8');topk.value=store.get('k','5');spd.value=store.get('s','1');showp.checked=store.get('p','1')==='1';
+temp.value=store.get('t','0.8');topk.value=store.get('k','5');spd.value=store.get('s','2');showp.checked=store.get('p','1')==='1';
 const sync=()=>{$('#tv').textContent=(+temp.value).toFixed(1);$('#kv').textContent=topk.value;$('#sv').textContent=SPD[spd.value][1];store.set('t',temp.value);store.set('k',topk.value);store.set('s',spd.value);store.set('p',showp.checked?'1':'0')};
 [temp,topk,spd,showp].forEach(e=>e.addEventListener('input',sync));sync();
-$('#parB').addEventListener('click',e=>{const p=$('#par');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden))});
+const fitPar=()=>{const p=$('#par');if(p.hidden)return;p.style.maxHeight='';const r=p.getBoundingClientRect();if(r.top<8)p.style.maxHeight=Math.max(160,r.bottom-8)+'px'};
+$('#parB').addEventListener('click',e=>{const p=$('#par');p.hidden=!p.hidden;e.currentTarget.setAttribute('aria-expanded',String(!p.hidden));fitPar()});
+addEventListener('resize',fitPar);
 document.addEventListener('click',e=>{if(!e.target.closest('#par,#parB'))$('#par').hidden=true;if(!e.target.closest('#fork,.gt'))closeFork()});
 
 let RUN=0,resolver=null,BUSY=false,CUR=null;
@@ -627,7 +634,7 @@ stepm.addEventListener('change',()=>{if(!stepm.checked)release()});
 async function wait(ms,major,M){
   if(!showp.checked)return sleep(Math.min(ms,60));
   if(major&&stepm.checked&&M){M.cont.hidden=false;await new Promise(r=>resolver=r);M.cont.hidden=true}
-  else await sleep(ms*SPD[spd.value][0]);
+  else if(!HALT)await sleep(ms*SPD[spd.value][0]);
 }
 
 /* scelta del motore */
@@ -649,7 +656,8 @@ const q=$('#q');
 q.addEventListener('input',()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();if(BUSY||!q.value.trim())return;const t=q.value;q.value='';q.style.height='auto';ask(t)});
-function setBusy(b){BUSY=b;$('#send').disabled=b;$('#app').classList.toggle('busy',b);if(!b)document.querySelectorAll('.msg.a.live').forEach(e=>e.classList.remove('live'))}
+let HALT=false,onStop=null;
+function setBusy(b){BUSY=b;$('#send').disabled=b;if(!b){$('#stop').hidden=true;onStop=null}$('#app').classList.toggle('busy',b);if(!b)document.querySelectorAll('.msg.a.live').forEach(e=>e.classList.remove('live'))}
 
 function addUser(text){const d=document.createElement('div');d.className='msg u';d.textContent=text;thread.appendChild(d)}
 function addAssistant(){
@@ -734,7 +742,8 @@ async function analyze(M,text,alive){
 function genSetup(M,prefix,forced){
   closeFork();
   const T=+temp.value,K=+topk.value;
-  const Vn={steps:prefix.map(s=>({...s})),drift:-1,T,K,forked:forced?prefix.length:-1};
+  const Vn={steps:prefix.map(s=>({...s,inh:true})),drift:-1,T,K,forked:forced?prefix.length:-1,from:M.versions.length?M.cur+1:0};
+  HALT=false;$('#stop').hidden=false;
   M.versions.push(Vn);M.cur=M.versions.length-1;
   M.el.classList.remove('done');M.el.classList.add('live');M.acts.hidden=true;M.foot.textContent='';M.tryE.hidden=true;
   renderAnswer(M);const caret=document.createElement('span');caret.className='caret';M.ans.appendChild(caret);
@@ -775,6 +784,7 @@ async function generate(M,st,forced,prefix,alive){
   while(true){
     const n=Vn.steps.length,before=snap(st);
     const r=predict(st,Vn.T,Vn.K,f);f=null;
+    if(HALT){Vn.stopped=true;break}
     if(!await showStep(M,ui,r,n,alive))return;
     advance(st,r.pick.w);
     if(!st.on&&Vn.drift<0)Vn.drift=n+1;
@@ -950,7 +960,9 @@ async function generateReal(M,prefix,forced,alive){
     const m=new R.T.Tensor('int64',new BigInt64Array(ids.length).fill(1n),[1,ids.length]);
     await R.model.generate({input_ids:t,attention_mask:m,max_new_tokens:Math.max(1,110-ids.length+M.pids.length),do_sample:false,top_k:0,top_p:1,temperature:1,repetition_penalty:1,logits_processor:[samp]});
   })().catch(e=>{err=e}).finally(()=>{fin=true;kick()});
+  onStop=kick;
   while(true){
+    if(HALT){Vn.stopped=true;break}
     if(!Q.length){if(fin)break;status(M,'Il modello calcola il prossimo token…',true);await new Promise(r=>wake=r);if(!alive())return;continue}
     const r=Q.shift(),n=Vn.steps.length;
     if(!await showStep(M,ui,r,n,alive))return;
@@ -965,23 +977,26 @@ async function generateReal(M,prefix,forced,alive){
 function vprob(Vn){return Vn.steps.reduce((p,s)=>p*(s.r.pick.pk??s.r.pick.p),1)}
 function renderAnswer(M){
   const Vn=M.versions[M.cur];
-  M.ans.innerHTML=Vn.steps.filter(s=>s.r.pick.w!==EOS).map((s,i)=>`<span class="gt${s.r.rows[0].p<.85?' bivio':''}${s.r.forced?' forced':''}" data-i="${i}">${esc(s.r.pick.w)}</span>`).join('');
+  const dn=M.el.classList.contains('done');
+  M.ans.innerHTML=Vn.steps.filter(s=>s.r.pick.w!==EOS).map((s,i)=>{const bv=s.r.rows[0].p<.85;return `<span class="gt${bv?' bivio':''}${s.r.forced?' forced':''}" data-i="${i}"${bv&&dn?` tabindex="0" role="button" aria-label="${esc(s.r.pick.w.trim()||'spazio')}: bivio, mostra le alternative"`:''}>${esc(s.r.pick.w)}</span>`}).join('');
 }
 function finish(M){
   const Vn=M.versions[M.cur],n=M.versions.length;
-  renderAnswer(M);M.el.classList.add('done');
+  M.el.classList.add('done');renderAnswer(M);
   const L=Vn.steps.filter(s=>s.r.pick.w!==EOS).length,forks=Vn.steps.filter(s=>s.r.rows[0].p<.85).length,nt=Vn.steps.filter(s=>s.r.rank>0).length;
-  status(M,`Dentro il modello · ${M.toks.length} token letti · ${Vn.steps.length} estrazioni`,false);
+  const ex=Vn.steps.filter(s=>!s.inh&&!s.r.forced).length,eos=Vn.steps.at(-1)?.r.pick.w===EOS,pl=(n,a,b)=>n===1?a:b;
+  status(M,`Dentro il modello · ${M.toks.length} token letti · ${ex} ${pl(ex,'estrazione','estrazioni')}${Vn.forked>=0?pl(ex,' nuova',' nuove'):''}`,false);
   Object.values(M.ph).forEach(p=>{p.open=false;p.classList.remove('live')});M.proc.open=matchMedia('(min-width:1100px)').matches;
   M.acts.hidden=false;
   M.acts.innerHTML=`<button type=button class=gh data-a=copy>Copia</button><button type=button class=gh data-a=regen title="Chiedi di nuovo la stessa cosa">↻ Rigenera</button>${n>1?`<span class=ver><button type=button class=gh data-a=prev aria-label="Versione precedente">‹</button>${M.cur+1} / ${n}<button type=button class=gh data-a=next aria-label="Versione successiva">›</button></span>`:''}`;
   const p=vprob(Vn),inv=1/p;
   const pr=inv>1e9?'meno di 1 su un miliardo':p>.2?`circa ${(p*100).toFixed(0)}%`:`circa 1 su ${fmt(inv>1e6?Math.round(inv/1e5)*1e5:inv>1e3?Math.round(inv/10)*10:inv)}`;
-  M.foot.innerHTML=`Probabilità di estrarre esattamente questa risposta: <b>${pr}</b>. ${L} token, ${nt} estratti senza essere i più probabili, ${forks} bivi (sottolineati: toccali per vedere le alternative).`+
+  M.foot.innerHTML=`Probabilità di estrarre esattamente questa risposta: <b>${pr}</b>. ${L} token${eos?' più il token di fine, che chiude la risposta':''}; ${nt} ${pl(nt,'estratto senza essere il più probabile','estratti senza essere i più probabili')}; ${forks} ${pl(forks,'bivio (sottolineato: toccalo per vedere le alternative)','bivi (sottolineati: toccali per vedere le alternative)')}.`+
    (M.engine==='real'?' Questa risposta viene da un modello reale con 270 milioni di parametri: le probabilità sono le sue, ma il contenuto può essere sbagliato anche su fatti semplici. Verificalo sempre.':'')+
    (M.engine==='toy'&&M.tp.combos>1?` Con le frasi che conosce, Mimmo può comporre almeno ${fmt(M.tp.combos)} risposte diverse a questa domanda.`:'')+
    (Vn.drift>0?` Al token ${Vn.drift} è stato estratto un token improbabile e la risposta ha lasciato le frasi che Mimmo conosce: è così che nascono testi strani o sbagliati.`:'')+
-   (Vn.forked>=0?` Questa versione riparte dal bivio al token ${Vn.forked+1}, dove la scelta l'hai fatta tu (in blu).`:'');
+   (Vn.forked>=0?` Questa versione riparte dalla versione ${Vn.from}, al bivio del token ${Vn.forked+1}, dove la scelta l'hai fatta tu (in blu): i token precedenti sono ereditati e non contano come estrazioni nuove.`:'')+
+   (Vn.stopped?` Hai fermato la generazione dopo ${L} token: la risposta è incompleta.`:'');
   tryLine(M,Vn);setBusy(false);follow();
 }
 thread.addEventListener('click',e=>{
@@ -1001,7 +1016,7 @@ const TASKS=[
 ["Più sicuro o meno sicuro","Chiedi «Qual è la capitale dell'Italia?» e poi «Che cos'è un token?». Confronta la probabilità della risposta e il numero di bivi. Che cosa vuol dire, per un modello, essere «sicuro»? Sicuro significa anche corretto?"],
 ["Il termostato delle parole","Nei Parametri porta la temperatura a 0.1 e fai una domanda; poi portala a 2.0 e ripetila. Che cosa succede alle probabilità e al testo?"],
 ["Cambia strada a un bivio","Tocca una parola sottolineata e premi «Riparti» su un'alternativa poco probabile. Il testo che segue è ancora vero e sensato? Che cosa ti dice questo sulle allucinazioni?"],
-["Parole rare in pezzi","Scrivi una frase con una parola rara o inventata. In quanti token viene spezzata? Perché le parole comuni restano intere?"],
+["Parole rare in pezzi","Scrivi una frase con una parola molto comune e una rara o inventata. Con il modello reale: in quanti token viene spezzata ciascuna? Perché le parole comuni restano intere? Poi ripeti con Mimmo didattico, che ha un vocabolario di poche centinaia di token: si spezzano anche le parole comuni? Che cosa cambia con un vocabolario così piccolo?"],
 ["Vicini di significato","Apri la fase «Vettori» di due domande diverse. Dove finisce la stella sulla mappa? Quali parole del tuo messaggio pesano di più, e quali quasi nulla?"],
 ["Modello vero, errori veri","Nei Parametri scegli il modello reale. Chiedigli più volte «Qual è la capitale dell'Italia?». Quante volte risponde in modo corretto? Che differenza c'è tra un testo probabile e un testo vero?"],
 ["Perché lo chiamiamo per nome?","Mimmo ha un nome di persona. Perché ci viene da chiamarlo per nome? Che cosa cambia nella fiducia che gli diamo? Ti fideresti allo stesso modo di un programma chiamato «Modello 7»?"]];
@@ -1024,7 +1039,7 @@ function tryLine(M,Vn){
   const ws=Vn.steps.slice(-16).map(s=>s.r.pick.w.trim()).filter(Boolean);
   if(M.engine==='real'&&ws.length>=12&&new Set(ws).size<=5)t='Il modello si è incastrato in una ripetizione: ha continuato a scegliere token che rendono più probabile ripetersi. Succede anche ai modelli grandi, più raramente. Prova ad alzare un po\' la temperatura e rigenera.';
   else if(M.engine==='real'&&n===1)t='La risposta è corretta? Controllala con una fonte affidabile. Poi rigenera: il modello reale è più o meno stabile di Mimmo didattico?';
-  else if(Vn.forked>=0)t='Confronta questa versione con la prima (frecce ‹ ›): da dove in poi cambiano? La nuova strada è ancora corretta?';
+  else if(Vn.forked>=0)t=`Confronta questa versione con la ${Vn.from}, da cui sei ripartito (frecce ‹ ›): fino al bivio sono identiche. Da lì in poi la nuova strada è ancora corretta?`;
   else if(Vn.drift>0)t='La risposta ha lasciato le frasi note e il testo è diventato strano. Abbassa la temperatura e rigenera: succede ancora?';
   else if(n===1)t='Premi «Rigenera» e confronta: la risposta sarà identica? Prova a indovinare prima di guardare.';
   else if(n===2)t='Le due versioni coincidono? Tocca una parola sottolineata per vedere a quale bivio si sono separate.';
@@ -1041,7 +1056,7 @@ function openFork(M,i,sp){
   fork.innerHTML=`<p class=t>Token ${i+1}. Dopo <b>${esc(r.ctx.slice(-5).filter(w=>w!==BOS).join('').trim()||'(inizio)')}</b> il modello poteva scegliere:</p>`+
    kept.map(x=>`<div class="fr${x===r.pick?' sel':''}"><span class=w>${vis(x.w)}</span><span class=bar><i style="width:${(x.pk*100).toFixed(1)}%"></i></span><span>${(x.pk*100).toFixed(1)}</span>${x===r.pick?'<em>estratto</em>':`<button type=button data-k="${r.rows.indexOf(x)}">Riparti</button>`}</div>`).join('')+
    `<p class=t style="margin:6px 0 0">Percentuali dopo il top-k = ${r.K}, temperatura ${r.T.toFixed(1)}.</p>`;
-  fork._ctx={M,i};fork.hidden=false;
+  fork._ctx={M,i,sp};fork.hidden=false;
   const b=sp.getBoundingClientRect(),fw=fork.offsetWidth,fh=fork.offsetHeight;
   let x=Math.min(Math.max(12,b.left),innerWidth-fw-12),y=b.bottom+8;if(y+fh>innerHeight-12)y=Math.max(12,b.top-fh-8);
   fork.style.left=x+'px';fork.style.top=y+'px';
@@ -1055,7 +1070,9 @@ fork.addEventListener('click',e=>{
   generate(M,st,alt.w,Vn.steps.slice(0,i),al);
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeFork();$('#ov').hidden=true;$('#par').hidden=true}});
-main.addEventListener('scroll',closeFork);
+main.addEventListener('scroll',()=>{if(!fork.contains(document.activeElement))closeFork()});
+thread.addEventListener('keydown',e=>{const sp=e.target.closest?.('.done .gt.bivio');if(!sp||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();openFork(sp.closest('.msg')._M,+sp.dataset.i,sp);(fork.querySelector('button')||fork).focus()});
+fork.addEventListener('keydown',e=>{if(e.key==='Escape'){const sp=fork._ctx?.sp;closeFork();sp?.focus()}});
 
 async function ask(text){
   text=text.trim();if(!text)return;
@@ -1073,6 +1090,7 @@ async function ask(text){
   const ok=await analyze(M,text,alive);if(!ok)return;
   await generate(M,newState(M.tp),null,[],alive);
 }
+$('#stop').addEventListener('click',()=>{if(!BUSY)return;HALT=true;release();onStop?.();$('#stop').hidden=true;q.focus()});
 $('#newB').addEventListener('click',()=>{RUN++;release();setBusy(false);closeFork();
   thread.innerHTML=`<div class="hello" id="hello"><span class="hlogo" role="img" aria-label="Logo di Mimmo"></span><h1>Ciao! Cosa vuoi chiedermi?</h1><p class=me>Mi chiamo Mimmo, ma non sono una persona: scelgo parole a caso, guidato dalla probabilità.</p><p>Mentre ti rispondo puoi guardare dentro di me: il tuo messaggio diventa token, poi vettori, poi una catena di estrazioni casuali guidate dalla probabilità. Fai due volte la stessa domanda e osserva se la risposta cambia.</p></div>`;
   $('#sugg').hidden=false;q.focus()});
