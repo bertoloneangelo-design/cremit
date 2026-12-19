@@ -56,8 +56,8 @@ Le attività che funzionano meglio con il modello reale sono la 5 (parole rare i
 
 ## Crediti e contatti
 
-Web App realizzata da Angelo Bertolone, pedagogista e media educator, membro del CREMIT – Università Cattolica del Sacro Cuore, per le attività formative del Centro.
+A cura di Angelo Bertolone, pedagogista e media educator, membro del CREMIT (Centro di Ricerca sull'Educazione ai Media, all'Innovazione e alla Tecnologia) dell'Università Cattolica del Sacro Cuore. La web app è nata per le attività formative del Centro.
 
-L’IA generativa è stata utilizzata a supporto della scrittura del codice. I contenuti sono stati progettati e validati dall’autore.
+L'intelligenza artificiale generativa è stata usata come supporto nella scrittura del codice. L'autore ha ideato i contenuti e definito le scelte educative, ha guidato la revisione del codice attraverso prompt successivi e ne ha verificato il funzionamento con prove d'uso.
 
 Contatti: angelo.bertolone@unicatt.it
