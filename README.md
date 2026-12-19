@@ -7,13 +7,15 @@ Indirizzo: `https://bertoloneangelo-design.github.io/cremit/mimmo/`
 ## Contenuto
 
 - `mimmo/index.html`: l'applicazione, in un unico file.
+- `mimmo/sw.js`: service worker che aggiunge le intestazioni COOP e COEP, che GitHub Pages non permette di impostare; servono al modello reale per calcolare su più thread. Al primo accesso la pagina si ricarica una volta.
 - `mimmo/fonts/`: caratteri Inter e JetBrains Mono, ospitati qui per non contattare server esterni all'apertura della pagina (licenza SIL Open Font License 1.1, testi inclusi).
 - `index.html`: reindirizza a `mimmo/`.
+- `GUIDA-DOCENTI.md`: guida per i docenti che vogliono usare Mimmo in classe.
 
 ## Due motori
 
 - **Mimmo didattico**: funziona interamente nella pagina e non scarica nulla.
-- **Modello reale (Gemma 3 270M)**: si attiva dai Parametri. Al primo uso il browser scarica circa 375 MB da Hugging Face (pesi del modello) e da jsDelivr (Transformers.js e ONNX Runtime Web), poi li conserva nella cache. I messaggi restano nel browser e non vengono inviati a nessun server. Gemma è fornito secondo i Gemma Terms of Use (ai.google.dev/gemma/terms).
+- **Modello reale (Gemma 3 1B)**: si attiva dai Parametri. Al primo uso il browser scarica circa 910 MB da Hugging Face (pesi del modello) e da jsDelivr (Transformers.js e ONNX Runtime Web), poi li conserva nella cache. I messaggi restano nel browser e non vengono inviati a nessun server. Gemma è fornito secondo i Gemma Terms of Use (ai.google.dev/gemma/terms).
 
 ## Crediti
 
