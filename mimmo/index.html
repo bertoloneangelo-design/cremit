@@ -810,7 +810,7 @@ async function loadReal(prog){
   const base=new URL('./',location.href).href,remote=REAL==='remote';
   const T=await import(remote?CDN_T+'transformers.min.js':base+'lib/transformers.min.js');
   T.env.allowRemoteModels=false;T.env.allowLocalModels=true;T.env.localModelPath='./';T.env.useBrowserCache=false;
-  const w=T.env.backends.onnx.wasm;const lb=remote?CDN_O:base+'lib/';w.wasmPaths={mjs:lb+'ort-wasm-simd-threaded.jsep.mjs',wasm:lb+'ort-wasm-simd-threaded.jsep.wasm'};w.numThreads=self.crossOriginIsolated?Math.max(1,Math.min(4,navigator.hardwareConcurrency||1)):1;w.proxy=false;
+  const w=T.env.backends.onnx.wasm;const lb=remote?CDN_O:base+'lib/';w.wasmPaths={mjs:lb+'ort-wasm-simd-threaded.jsep.mjs',wasm:lb+'ort-wasm-simd-threaded.jsep.wasm'};w.numThreads=self.crossOriginIsolated?Math.max(1,Math.min(4,navigator.hardwareConcurrency||1)):1;w.proxy=true; /* calcolo in un worker: la pagina resta reattiva */
   const emb={};
   async function getCached(url,onp){
     let c=null;try{caches.delete('mimmo-gemma-v1').catch(()=>{});c=await caches.open('mimmo-gemma-1b-v1')}catch(e){}
@@ -843,6 +843,8 @@ async function loadReal(prog){
     return fetch(url,opts)};
   const tok=await T.AutoTokenizer.from_pretrained('gemma');
   const model=await T.AutoModelForCausalLM.from_pretrained('gemma',{dtype:'q4',device:'wasm'});
+  const f0=model.forward.bind(model);model._abort=false;
+  model.forward=async(...a)=>{if(model._abort)throw new Error('ABORT');await new Promise(r=>setTimeout(r,0));return f0(...a)}; /* Ferma interrompe davvero il calcolo */
   const wOf=id=>isEosId(id)?EOS:tok.decode([id]);
   class Samp extends T.LogitsProcessor{
     constructor(cb,TT,K){super();this.cb=cb;this.TT=TT;this.K=K}
@@ -956,22 +958,24 @@ async function generateReal(M,prefix,forced,alive){
   const prev=GEN;
   GEN=(async()=>{
     await prev.catch(()=>{});
+    R.model._abort=false;
     if(forced&&isEosId(forced.row.id))return;
     await sleep(30);
     const t=new R.T.Tensor('int64',BigInt64Array.from(ids.map(BigInt)),[1,ids.length]);
     const m=new R.T.Tensor('int64',new BigInt64Array(ids.length).fill(1n),[1,ids.length]);
     await R.model.generate({input_ids:t,attention_mask:m,max_new_tokens:Math.max(1,110-ids.length+M.pids.length),do_sample:false,top_k:0,top_p:1,temperature:1,repetition_penalty:1,logits_processor:[samp]});
-  })().catch(e=>{err=e}).finally(()=>{fin=true;kick()});
+  })().catch(e=>{if(e?.message!=='ABORT')err=e}).finally(()=>{fin=true;kick()});
   onStop=kick;
   while(true){
-    if(HALT){Vn.stopped=true;break}
-    if(!Q.length){if(fin)break;status(M,'Il modello calcola il prossimo token…',true);await new Promise(r=>wake=r);if(!alive())return;continue}
+    if(HALT){Vn.stopped=true;R.model._abort=true;break}
+    if(!Q.length){if(fin)break;status(M,'Il modello calcola il prossimo token…',true);await new Promise(r=>wake=r);if(!alive()){R.model._abort=true;return}continue}
     const r=Q.shift(),n=Vn.steps.length;
-    if(!await showStep(M,ui,r,n,alive))return;
+    if(!await showStep(M,ui,r,n,alive)){R.model._abort=true;return}
     Vn.steps.push({r});
     if(r.pick.w===EOS)break;
     appendTok(M,caret,r,n);
   }
+  if(!fin)R.model._abort=true;
   caret.remove();
   if(err&&!Vn.steps.length){M.foot.textContent='Il modello reale si è interrotto: '+(err.message||err);setBusy(false);return}
   finish(M);
