@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mimmo, chat didattica</title>
-<meta name="claude:search" content="Chatbot didattico chiamato Mimmo, per studenti della scuola secondaria, con un motore trasparente scritto a mano e un piccolo modello linguistico reale (Gemma 3 270M) che gira nel browser. Dentro ogni risposta compaiono in sequenza tokenizzazione, vettori su una mappa del significato, matrice di attenzione ed estrazione probabilistica di ogni token; le risposte cambiano a ogni tentativo e si possono rigenerare e far ripartire dai bivi. Interfaccia bianca e minimale con il logo a pastello di Mimmo e quattro colori funzionali: blu per l'elaborazione, arancione per probabilità e alternative, verde per il token scelto, magenta per il testo generato.">
+<meta name="claude:search" content="Chatbot didattico chiamato Mimmo, per studenti della scuola secondaria, con un motore trasparente scritto a mano e un piccolo modello linguistico reale (Gemma 3 1B) che gira nel browser. Dentro ogni risposta compaiono in sequenza tokenizzazione, vettori su una mappa del significato, matrice di attenzione ed estrazione probabilistica di ogni token; le risposte cambiano a ogni tentativo e si possono rigenerare e far ripartire dai bivi. Interfaccia bianca e minimale con il logo a pastello di Mimmo e quattro colori funzionali: blu per l'elaborazione, arancione per probabilità e alternative, verde per il token scelto, magenta per il testo generato.">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAPQklEQVR42q1aeXRc1Xn/vnvvmxmtljTaLNnGxrskW7aMZQNODJyGP0LdJnAopU1CWE7ZQiGUpNAeCKU5JW4hlNMUTk+J07D5QIJLCtTY4K02wpYtL5KsBduSLbSPZrRLM/PuvV//eDNPo5FmhXd8jp/mvXfvt/y+/SIRERGkfiEgQWofEpHSWnCOiFprrTUAMMYQMY3VQmRYqyR4CXEuk6luSUSMMetea23fA4BUijMWa6P4VIn4VNp7WyRHEhyH+ijeLHkzxgY8Q6/859t1x08GgmpBbs7yZYu+eX3tzTdty87O0lojYjICsRcnIrSWThIecUQe6xECAoJF3JfdfTvuuL/pfFt2ViYypqSUUiLiyuXLHnvoh/f84HaLEkRMRg/2jklBKCFg4j+1xP/dOx/8aP+h0uIiqZSlVkQEAH8gMDw8+vw//PTJx+9XSlnQSh6fmLYRJ3kppYQQr+/+7/seeqqoKN+UCgEopBsAAsaZVooxXn/4vcWLykJYSoRq+2KJlRVebu4vcx/NNTLOeV//4LP/9HJ2TqZUOvwoRD0gKKW5ECOjY6cbWy11RdteXFywOITG8SfJbGDpFhGf/seXenr7XU5n2Bmgvb/9l9LqUscVAAj7C0xIuuVImE13HBeUPG+RglBKc873fnLk7d99UJCfJ6WKRjXNuDUEvHDpss1PQgOwX2DJGMC870QKKZJD62UiYgxHx8Z/+vROh0NQpFeavYr1smGIzivdVlxLycZYfLjHw3eEkKI4REStiTH2/AuvtrVfyszM0EpHg4JmlECaDMPo7umbnJxijKXkVFgCSWNiOM69pFJC8FNnml/dtdtdkCelmnF61iYUohzCgDGE8PpG+geHABK7z0iSEumL5ofjXJFHen0iGh4Ze/jxZ5VUQgjOOeMMoyJ5OJoSABBwzsYnJq909cSxOpvuSJJYet49Si02P1przrkhxMWOy/6APzPD1TfgGfIOT01NE5DgXHDOWOjr8CJEAMhYMBC82HHZ9l9xDDeSDJEeA7HUwjkf9Hhb2y+VFBfWH9rj8XhPN7YcPnbixMmz7V90DPpGkWGGy+lyOYUQQKDJykktZNGlzq5UyUiTgXnzBc75B3sPPvTjZ8bGp1wux9LFZddt3XTT9msff/hud0G+1zd8tqn1yLGTdSca2i90eIZ8AJDhdDpdDiEE48xhOLq6B5L0JSnnQjFdPlnSI0QcHZvYcuNtPb19ubnZUqpAIOj3B7Sm3AU5K5Yt2Vq78YZttTXVlYXu/NGx8cbm9sPHjn/2eUP7xcte3zDngog2bag4tv9dwfmsZBYQMGaYQiv3+CrpECJKqYTgH+w9+Gc/eKQgP8+UEgAYQ8upSyn9gYB/OqC0zs3JWrl82dbamm1bN9ZsqFpYWjw+PnGuubXuxLmDRz7r6+s/uv93C0uLtNLIcF5hpVPQJGRAKcU5f/CxZ37z5u/z83OVmhGKhQcrSUYApVQgaE5N+5WU2dnZy69eUluz7sbt19WsX1taUmSaMj8/j0inEJFCDGC0+00+obVKrbHxidrt3xnw+BwOI5RmMQRErZQmYsi01oBgsYEYeuQPBPz+gFQ6M8O1/OqlNdVrH7n/ro3VFUppxpLiQcyKi4n8zLxpj5XE1zc09Q14s7NcUmklVdA0g8GglMrpcuZkZQSDQafTyVioFNZhxLpcrszMDAAgTV1fdp8723TqdPOxT97Jyc6yclWMG9fiudEZM49dEEeC5M3de8b6B1VRIecsLzdzzZIVSxeXVVetKStf+ObuPW1fdHq8w4GA32EYLpfLMAyGoZCnVGhxwxDFpcWj42NTU9O5Odkh40zbjdoaSGjfnHPTNPML8p56+rH166uWLy1fXL4wP3+B0+HweIefembns3/341UrltY3nDtRf6b+dFNL28WBQY9pSsMQLqfTcBgMUZNGZCMjo1uu2VZaUmSXZkn575BWraCS1qWUojnX3k8Ob7h+x2fHG6J+7+v37D9w9Lmdv/r2bfcuq7ohs7hK5K1yFVUUL6vleSuff/EVIgoGzSS3/hq8UGQKpDUxhkKIV197659ffu29N/6tZkOVaUouuFYagBhjkaIdGBxqbG7/vL6h4WxL0/nWgUHv4b27N9esS8aIQyCfyxNR6qogrbU2TZOINNGP/uZZ9+KaxuY2IjJNc666TNOcnvabpozUzMCg5613/sfrGyEirZLZk7TWEAc8KXESDJpENDDo/aM//t6C0qqWtgtEFDRNpVQwaEqlrAWtNW2iLWas14io4UyjaZopgZnF8ZhJhmcCUEobhjh+8sx1N916qqHx6IH31q5eIaUUnDPGDENYjTcLYwBgmuYHew90XulmjDFmpahsaMgnpRJCaNLzlsXzVyb6K1xEJKW0hPfb3e9nL6wuXLKx4WyzhRzrd493+Fevvn6+9YuwvCUR/fxfXgFevnn7bePjk1prKSURNZ1v6+jssl5LTQNJ5gvhbCCCeSLOORH95O+fv+veR7MyHR//4Y2a6kopJefcilZP/uzFHz34+A8f+NugKRFDcQkBAEGTCoUpRADw+nzFRe6UKtuISJxc7hAJKuu+p2/g4See+8OHn5QvKn/3ty9v2hCi3o7uxYULwJFRXr6QIdr93Z88et+6ilWVFausrihnbHJqWggjKyszsrGVVCqQNn4svf/Vo0+DUV62svbY56fm9d/BYPBY3cmRkbFIbNhGbMeQi5cuN7e0E5GUKqW4BPEhHjNyaU1EU1P+itpb3FdtPnikLspj2t9G0jrzuSmD035pSpuBY3X1Q15fMg40ijGRajtopl/L+fGTpzsuXfxoz3/d+M2tpimF4PN27yxURDYkUXAmOAAQacaYKaVpyoL8PCKa62kik7G5OE+zqLcW+b+6U6/9+86bZlM/t+EVnsGEP9Xk27Wv78ldwV6fZc8Dg57MzAyrm5RSLZ5+US8E9/sDQVP+5R1/qpSeJfvohhcCabDigGkywxh+91D3vS8Q6GBL1+L3n0HE/j7PwtISq4hLHgiWNtLRgOUfW9svLcjNtuAdX2rIGKmgln40DAAwe30AppNnyG4vaSJNI6PjpSVF6XVGRIKSYd4vtQbGTje2rK9cMzc4hJnUIYAyJvvOTbz/PaaCGTt+bVy1reCub8nGzum2npJf3MMF9w75HE6HYYiEDnReRy/SGA1avvxKV88tN98Qa4DAkQMAKROBTx//pdnTzBkEjv1cXPWxKMgt+80TdhXY0zdQUuxOrxk1az6Q0rCxt39QK1VaUhg1bww11kl93Pn+0S8/RW4QgCjbYgBAALB0MwKQkqQ0aSKpAMDj9ZWXlSQfgDE8HkmzsWWZ1NnGlpXLl1r+FBE1EUPURAQkGP+PM7989cxOAcbPrvvX76y5w1H7gMgp1eakY92dRAQsZPFM8MnJKWnK7KysOPiJqmm/qhu1vm5pu7RpY5UNJ84YInLGBGMA0Dh40sFcppTnPA2WsxcVtzqrvw9MRGcivf2Fhe4oVxOr8RqvvT5vpjrvj4Lzab9/bHxi9cqriYgAEXFfc/81zx29c1fj8GQAAO6ufqQsZ1FVyabvr7+PiBggKEnKhFmpVMgALPywCA9qy9gmIBI20fREvhSlnblGY7UQ277oLCkqNAxh5W1SqYd2t3YM+BsuDG9anPXEt5ZvKf3GOzsOCi4c3EFEiGzu7oyhlHJiYrKoyB3uscduLMR2NYyA7H8JpzVWpGxuvVBVuSqMTkDExe4c8EvgbHFBFgAEpcx0ZDq4I1bBTQCI2D/gyVuwgDMWei2t7qZI0YEiAHR1dd9y83Z70MQZe+vuypfKXKvLc++oKSEig3MiDYCx7JK0Bs4vX+lZWFoc0X5Mh4WYZyXmNR3GWG/fAOcsb0GOVEpwKyGj8vyMF/68yv4KLdDGsj8EaxA25PVds2mdzUB67WUR1WZLOAE433phc806qzcSPjKDdguNMUuYMQablowIEHHIN5yRmeFyOpXWLJWBwDwMJN3EBQA409Ta3+9xuTLWrLraXZBnRzEVStbRnmPbs+gZCohsQXR0dhUXusMGkeZMKIENRDFtGcChI3Uf7zu8683flxS5K9asvLZ249bNGyrXrHC787nNTKgjPVNGz8rpEQGgr3dg2/WbY2WgX48RRyXGjLHu3oHm1ovFpUUMmWfIu+9A30f7DjkdRmlJUVXl6utqazbXVFWuXVlU6Oazux6RPQHG2OTUlNLaXZBPWkMEfjCkjxSOUomEsrfuldaMsboTDR6P1xphGIbhdDgQUZP2DY/sP3Dsf/cddhiitKRoXeXq2k3VW65ZX1WxuqiwIPKglnU4q/Nyt9tdEOprIIvw95A8pOMxMEv2QDagPz1UN3NQhkiF2+uGEA6HYZVUvpHRfZ8e/XDvQafTUVpaXLlmxZZrNlxbu2FdxWq3O9/BGAD09A1Wrlkxd+I/36QlyQlNEhno9LT/2ptu7ezqzXA5Nc3ZFQEJCQARGCIyJE1B0/T7A1JKh9O5sKRw7aoV126pqamu6B8c+ovb/4TzGGebkjPrlAIZWrM6UwHnfL6Yb03gAEOaAdQaAIUQubkhzXh9I58eqfvk0GfT4+Ov73pJCC6l5FzMA5ikqQ/VA4kP5yAopXJysivXrpycnBKcz5qChv4jnEm8Qt0FIlJKW60eIcSCnOzcnKwlVy+9cfv1AMCQpRu+ZuDNUjAagif++p7MrKyJySnDEFavwUYQhU+eEEbH1lAuSURE4xMT6ypWLior0Tp6kBqvg5vkaZX4ZaTSqnZT9duvvVDozh/0Do+OjgWDJiIIEWovhyi2jqNEhOJwsgjIMGjKG7+xFWYfLftKQ97kF7LnwZ6h4Xf2fPjZ5w1N59u7e/un/QGG6HQ6XE4H4zw8ArD8yezqCdGU6sCHb2xYtzaFKdjXxUBkRmTdj41PtF/oqG9o+vxEQ3PLF109/RPjk4yhy+V0Oh2csZAqtAYAIcTY+HhVxaqj+9/ljMV3Nck7UyRNaRyBtoKrzQkATE1Nt13oqD91rr6h8Uxjy5WunsnJKURwOp1OpxOAAoHg1HTg7V+/ePt3v53G+dAEGkhvIQIgra0ybRYz0/4LFztPnDp3vP50U8vFL7t7CLC02P3k4w/cefuOecGTyrHgWepJCKHEyrSz8fAZWozsNAaDZndPn9J66ZJFyXSvEgSjOXzOMBDrvHQcPxtLbBHMgBAzsVJKZUXfNE5kxLr+H7huKg3CBiOZAAAAAElFTkSuQmCC">
 <meta name="theme-color" content="#FFFFFF">
 <style>
@@ -346,7 +346,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 .nnr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 .nnr .tk{padding:1px 6px}
 .nnr b{font:500 12.5px var(--mono);color:var(--mu)}
-.g72{display:grid;grid-template-columns:repeat(18,minmax(0,22px));grid-template-rows:repeat(4,22px);grid-auto-flow:column;gap:3px;justify-content:start}
+.g72{display:grid;grid-template-columns:repeat(26,minmax(0,22px));grid-template-rows:repeat(4,22px);grid-auto-flow:column;gap:3px;justify-content:start}
 .g72 i{border-radius:3px;border:1px solid var(--ln);background:var(--bg);animation:glow 1.8s ease-in-out infinite}
 @keyframes glow{50%{background:var(--blue-t);border-color:#A9C8E6}}
 /* piè di pagina e crediti */
@@ -389,11 +389,11 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 <footer class="credits"><span>Mimmo · CREMIT, Università Cattolica del Sacro Cuore</span><button class="lnk" id="crB" type="button">Crediti e contatti</button></footer></main>
 <footer class="dock"><div class="composer">
 <div class="sugg" id="sugg"></div>
-<div class="load" id="load" hidden><div class="lt"><b id="ldT">Scarico il modello reale</b><span id="ldN"></span></div><div class="pbar"><i id="ldB"></i></div><p>Circa 375 MB: 323 MB di pesi, 28 MB di motore di calcolo, 20 MB di vocabolario. Il browser prova a conservarli, così la volta successiva parte più in fretta. Puoi continuare a usare Mimmo didattico nel frattempo.</p></div>
+<div class="load" id="load" hidden><div class="lt"><b id="ldT">Scarico il modello reale</b><span id="ldN"></span></div><div class="pbar"><i id="ldB"></i></div><p>Circa 910 MB: 859 MB di pesi, 28 MB di motore di calcolo, 20 MB di vocabolario. Il browser prova a conservarli, così la volta successiva parte più in fretta. Puoi continuare a usare Mimmo didattico nel frattempo.</p></div>
 <div class="pop" id="par" hidden>
 <fieldset class="eng"><legend>Motore</legend>
 <label class="ck"><input type="radio" name="eng" value="toy"><span>Mimmo didattico<small>trasparente: frasi scritte a mano, ogni numero è leggibile</small></span></label>
-<label class="ck"><input type="radio" name="eng" value="real"><span>Modello reale: Gemma 3 270M<small>scarica circa 375 MB, meglio da computer; sbaglia spesso</small></span></label>
+<label class="ck"><input type="radio" name="eng" value="real"><span>Modello reale: Gemma 3 1B<small>scarica circa 910 MB, meglio da un computer recente; può sbagliare</small></span></label>
 </fieldset>
 <label for="temp">Temperatura <b id="tv"></b><input type="range" id="temp" min="0.1" max="2" step="0.1" value="0.8"><small>bassa: risposte prevedibili · alta: risposte varie e meno precise</small></label>
 <label for="topk">Top-k <b id="kv"></b><input type="range" id="topk" min="1" max="10" step="1" value="5"><small>quanti candidati partecipano all'estrazione</small></label>
@@ -438,7 +438,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 <p>Per questo la stessa domanda può ricevere risposte diverse. Le parole sottolineate a puntini sono <b>bivi</b>: lì nessun token superava l'85% di probabilità. Toccandole vedi le alternative e, con «Riparti», puoi far proseguire la risposta da quel punto con un'altra scelta.</p>
 <p>Nel blocco «Dentro il modello» ogni colore ha una sola funzione, ripetuta anche a parole: <b>blu</b> per l'elaborazione delle informazioni (token, vettori, attenzione), <b>arancione</b> per le probabilità e le alternative, <b>verde</b> per il token scelto a ogni estrazione, <b>magenta</b> per il testo che viene generato.</p>
 <h3>Il modello reale</h3>
-<p id=realnote>Nei Parametri puoi passare dal motore didattico a <b>Gemma 3 270M</b>, un modello linguistico vero e piccolissimo, che funziona interamente nel tuo browser: i tuoi messaggi non vengono inviati a nessun server. Con questo motore il tokenizzatore, i vettori e le probabilità sono quelli reali del modello. L'unica fase che non si può leggere è l'attenzione. Avendo solo 270 milioni di parametri, il modello sbaglia spesso, anche su fatti semplici: è un buon modo per vedere che un testo probabile non è per forza vero.</p>
+<p id=realnote>Nei Parametri puoi passare dal motore didattico a <b>Gemma 3 1B</b>, un modello linguistico vero e piccolo (circa un miliardo di parametri), che funziona interamente nel tuo browser: i tuoi messaggi non vengono inviati a nessun server. Con questo motore il tokenizzatore, i vettori e le probabilità sono quelli reali del modello. L'unica fase che non si può leggere è l'attenzione. Il modello scrive in un italiano scorrevole, ma sbaglia anche su fatti semplici, e i suoi errori sono convincenti: è un buon modo per vedere che un testo scorrevole e probabile non è per forza vero. I modelli dei chatbot più diffusi sono molto più grandi: GPT-3, per esempio, aveva 175 miliardi di parametri.</p>
 <p class=ex>Gemma è fornito secondo i Gemma Terms of Use (ai.google.dev/gemma/terms). Il modello viene eseguito con Transformers.js e ONNX Runtime Web.</p>
 <h3>Che cosa è semplificato in Mimmo didattico</h3>
 <p><b>Vocabolario.</b> Qui poche centinaia di token, divisi cercando il pezzo più lungo disponibile; i modelli reali usano vocabolari da decine o centinaia di migliaia di token, costruiti con algoritmi statistici come il Byte Pair Encoding.</p>
@@ -460,7 +460,9 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EOS='⟨fine⟩',BOS='⟨s⟩';
 const REAL='remote'; /* 'local': file accanto alla pagina · 'remote': da Hugging Face · 'off': non disponibile */
-const HF='https://huggingface.co/onnx-community/gemma-3-270m-it-ONNX/resolve/main/',CDN_T='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/',CDN_O='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
+/* calcolo su più thread: le intestazioni necessarie le aggiunge sw.js, il service worker accanto alla pagina; al primo accesso la pagina si ricarica una volta */
+if(REAL!=='off'&&!self.crossOriginIsolated&&'serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(!self.crossOriginIsolated&&!sessionStorage.getItem('mimmo-coi')){sessionStorage.setItem('mimmo-coi','1');location.reload()}}).catch(()=>{})}
+const HF='https://huggingface.co/onnx-community/gemma-3-1b-it-ONNX/resolve/main/',CDN_T='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/',CDN_O='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
 const MARK='<i></i><i></i><i></i><i></i>';
 document.querySelectorAll('.mark').forEach(m=>m.innerHTML=MARK);
 
@@ -639,7 +641,7 @@ async function wait(ms,major,M){
 
 /* scelta del motore */
 let ENGINE=store.get('e','toy')==='real'?'real':'toy';
-function setEngine(e){if(REAL==='off')e='toy';ENGINE=e;store.set('e',e);document.querySelectorAll('input[name=eng]').forEach(x=>x.checked=x.value===e);$('.pill').textContent=e==='real'?'modello reale · Gemma 3 270M':'modello didattico';$('.disc').textContent=e==='real'?'Mimmo usa ora Gemma 3 270M, un modello reale piccolissimo che gira nel tuo browser. Non è una persona: sbaglia spesso, verifica sempre.':'Mimmo è un modello in miniatura costruito per mostrare come lavora un modello linguistico. Non è una persona: le risposte sono simulate e possono essere imprecise.'}
+function setEngine(e){if(REAL==='off')e='toy';ENGINE=e;store.set('e',e);document.querySelectorAll('input[name=eng]').forEach(x=>x.checked=x.value===e);$('.pill').textContent=e==='real'?'modello reale · Gemma 3 1B':'modello didattico';$('.disc').textContent=e==='real'?'Mimmo usa ora Gemma 3 1B, un modello reale piccolo che gira nel tuo browser. Non è una persona: può sbagliare, verifica sempre.':'Mimmo è un modello in miniatura costruito per mostrare come lavora un modello linguistico. Non è una persona: le risposte sono simulate e possono essere imprecise.'}
 setEngine(ENGINE);
 if(REAL==='off'){const r=$('input[name=eng][value=real]');r.disabled=true;r.closest('label').querySelector('small').textContent='disponibile nella versione per il web di Mimmo (vedi «Come funziona»): questa pagina non può contenere i file del modello'}
 document.querySelectorAll('input[name=eng]').forEach(x=>x.addEventListener('change',()=>{setEngine(x.value);if(x.value==='real')ensureReal().catch(()=>{})}));
@@ -797,8 +799,8 @@ async function generate(M,st,forced,prefix,alive){
   finish(M);
 }
 
-/* ---------- motore reale: Gemma 3 270M ---------- */
-const DATA_SIZE=322933248,PARTS=11,EMB={q:[67332608,83886080],s:[151218688,20971520],z:[172190208,2621440]};
+/* ---------- motore reale: Gemma 3 1B ---------- */
+const DATA_SIZE=859106816,PARTS=29,HID=1152,EMB={q:[67645952,150994944],s:[218640896,37748736],z:[256389632,4718592]};
 const REFW={animali:[["cane",44354],["pesce",202016]],cibo:[["pane",47985],["pizza",19406],["pasta",25021],["latte",83680],["vino",62066]],scuola:[["scuola",94681],["libro",30183],["studente",227014],["lezione",183185],["compito",187796]],luoghi:[["Roma",30551],["Milano",59658],["Parigi",226195],["Italia",33549],["Francia",54030],["città",45823],["mare",31834],["montagna",225584]],tecnologia:[["computer",5194],["telefono",134230],["internet",8379],["modello",80178],["parola",89835],["testo",87788],["numero",27699],["dati",47960]],emozioni:[["triste",83364],["paura",148937],["amore",144369]],tempo:[["giorno",54166],["notte",112832],["anno",54806],["estate",9350],["inverno",182032],["ieri",127981]],natura:[["pianta",199222],["luce",80597],["energia",48190],["sole",11097]],azioni:[["mangiare",213649],["parlare",110044],["scrivere",157508],["leggere",133458],["pensare",154299]]};
 const REFS=Object.entries(REFW).flatMap(([c,a],ci)=>a.map(([w,id])=>({w,id,ci})));
 const SYS='Rispondi in italiano con due o tre frasi semplici e chiare.';
@@ -808,10 +810,10 @@ async function loadReal(prog){
   const base=new URL('./',location.href).href,remote=REAL==='remote';
   const T=await import(remote?CDN_T+'transformers.min.js':base+'lib/transformers.min.js');
   T.env.allowRemoteModels=false;T.env.allowLocalModels=true;T.env.localModelPath='./';T.env.useBrowserCache=false;
-  const w=T.env.backends.onnx.wasm;const lb=remote?CDN_O:base+'lib/';w.wasmPaths={mjs:lb+'ort-wasm-simd-threaded.jsep.mjs',wasm:lb+'ort-wasm-simd-threaded.jsep.wasm'};w.numThreads=1;w.proxy=false;
+  const w=T.env.backends.onnx.wasm;const lb=remote?CDN_O:base+'lib/';w.wasmPaths={mjs:lb+'ort-wasm-simd-threaded.jsep.mjs',wasm:lb+'ort-wasm-simd-threaded.jsep.wasm'};w.numThreads=self.crossOriginIsolated?Math.max(1,Math.min(4,navigator.hardwareConcurrency||1)):1;w.proxy=false;
   const emb={};
   async function getCached(url,onp){
-    let c=null;try{c=await caches.open('mimmo-gemma-v1')}catch(e){}
+    let c=null;try{caches.delete('mimmo-gemma-v1').catch(()=>{});c=await caches.open('mimmo-gemma-1b-v1')}catch(e){}
     let res=c?await c.match(url).catch(()=>null):null;const hit=!!res;
     if(!res){res=await fetch(url);if(!res.ok)throw new Error(`download non riuscito: HTTP ${res.status}`)}
     const n=+res.headers.get('content-length')||0,rd=res.body.getReader();let got=0,buf=new Uint8Array(n||1<<20);
@@ -867,13 +869,13 @@ function ensureReal(){
   Rload=loadReal(off=>{
     if(off<0){$('#ldT').textContent='Preparo il modello (può richiedere un minuto)…';$('#ldN').textContent='';$('#ldB').classList.add('ind');$('#ldB').style.width='100%';return}
     $('#ldB').style.width=(off/DATA_SIZE*100).toFixed(1)+'%';$('#ldN').textContent=`${MB(off)} / ${MB(DATA_SIZE)} MB`;
-  }).then(r=>{R=r;$('#ldB').classList.remove('ind');$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 270M';setTimeout(()=>{L.hidden=true},2200);return r})
+  }).then(r=>{R=r;$('#ldB').classList.remove('ind');$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';setTimeout(()=>{L.hidden=true},2200);return r})
   .catch(e=>{Rload=null;L.classList.add('err');$('#ldB').classList.remove('ind');$('#ldT').textContent='Non riesco a caricare il modello reale su questo dispositivo';$('#ldN').textContent=String(e.message||e).slice(0,140);setEngine('toy');throw e});
   return Rload;
 }
 function embR(id){
-  const{q,s,z}=R.emb,v=new Float32Array(640),dv=new DataView(s.buffer,s.byteOffset,s.byteLength);
-  for(let j=0;j<640;j++){const b=q[id*320+(j>>1)],nb=j&1?b>>4:b&15,blk=j>>5,zb=z[id*10+(blk>>1)],zz=blk&1?zb>>4:zb&15;v[j]=(nb-zz)*dv.getFloat32((id*20+blk)*4,true)}
+  const{q,s,z}=R.emb,v=new Float32Array(HID),dv=new DataView(s.buffer,s.byteOffset,s.byteLength),QB=HID/2,NB=HID/32,ZB=NB/2;
+  for(let j=0;j<HID;j++){const b=q[id*QB+(j>>1)],nb=j&1?b>>4:b&15,blk=j>>5,zb=z[id*ZB+(blk>>1)],zz=blk&1?zb>>4:zb&15;v[j]=(nb-zz)*dv.getFloat32((id*NB+blk)*4,true)}
   return v;
 }
 function pca2(vs){
@@ -921,8 +923,8 @@ async function analyzeReal(M,text,alive){
   await wait(1200,true,M);if(!alive())return false;
 
   status(M,'Leggo i vettori dei token…',true);
-  c=phase(M,'vec','Vettori','Questi sono i vettori veri di Gemma: 640 numeri per token, imparati durante l’addestramento e non scelti da una persona. Qui vedi i primi 16 (blu positivo, grigio negativo). Sulla mappa le 640 dimensioni sono schiacciate in 2 con la PCA, insieme ad alcune parole di riferimento: le distanze sono solo indicative.');
-  c.innerHTML='<div class=vrows></div><svg class=map role=img aria-label="Mappa dei vettori reali"></svg><p class=ex style="margin-top:12px">Le parole di riferimento più vicine a ogni token, secondo la similarità del coseno sui 640 numeri:</p><div class=nn></div>';
+  c=phase(M,'vec','Vettori','Questi sono i vettori veri di Gemma: 1152 numeri per token, imparati durante l’addestramento e non scelti da una persona. Qui vedi i primi 16 (blu positivo, grigio negativo). Sulla mappa le 1152 dimensioni sono schiacciate in 2 con la PCA, insieme ad alcune parole di riferimento: le distanze sono solo indicative.');
+  c.innerHTML='<div class=vrows></div><svg class=map role=img aria-label="Mappa dei vettori reali"></svg><p class=ex style="margin-top:12px">Le parole di riferimento più vicine a ogni token, secondo la similarità del coseno sui 1152 numeri:</p><div class=nn></div>';
   M.vecs=M.toks.map(t=>embR(t.id));
   const amax=Math.max(...M.vecs.flatMap(v=>[...v.slice(0,16)].map(Math.abs)))||1;
   const refV=REFS.map(r=>embR(r.id));
@@ -932,16 +934,16 @@ async function analyzeReal(M,text,alive){
   M.mapN=0;
   const vr=$('.vrows',c),svg=$('svg',c);svg._M=M;svg._draw=()=>drawMapReal(svg);mapRO.observe(svg);
   for(let i=0;i<M.toks.length;i++){const v=M.vecs[i],t=M.toks[i];
-    vr.insertAdjacentHTML('beforeend',`<div class=vr><span class=tk style="--h:${hue(i)}"><span>${vis(t.s)}</span></span><span class=strip16 title="${[...v.slice(0,16)].map(x=>x.toFixed(3)).join('  ')}">${[...v.slice(0,16)].map(x=>`<i style="background:color-mix(in srgb,${x>=0?'var(--ac)':'var(--neg)'} ${Math.min(100,Math.abs(x)/amax*100).toFixed(0)}%,transparent)"></i>`).join('')}</span><span class=ty>16 di 640 numeri</span></div>`);
-    vr.scrollTop=vr.scrollHeight;M.mapN=M.rmap.toks.filter(p=>p.i<=i).length;drawMapReal(svg);phSub(M,'vec',`${i+1} vettori × 640 dimensioni`);follow();await wait(190,false);if(!alive())return false}
+    vr.insertAdjacentHTML('beforeend',`<div class=vr><span class=tk style="--h:${hue(i)}"><span>${vis(t.s)}</span></span><span class=strip16 title="${[...v.slice(0,16)].map(x=>x.toFixed(3)).join('  ')}">${[...v.slice(0,16)].map(x=>`<i style="background:color-mix(in srgb,${x>=0?'var(--ac)':'var(--neg)'} ${Math.min(100,Math.abs(x)/amax*100).toFixed(0)}%,transparent)"></i>`).join('')}</span><span class=ty>16 di 1152 numeri</span></div>`);
+    vr.scrollTop=vr.scrollHeight;M.mapN=M.rmap.toks.filter(p=>p.i<=i).length;drawMapReal(svg);phSub(M,'vec',`${i+1} vettori × 1152 dimensioni`);follow();await wait(190,false);if(!alive())return false}
   $('.nn',c).innerHTML=uniq.map(i=>{const s=REFS.map((r,k)=>[r.w,cos32(M.vecs[i],refV[k])]).filter(x=>x[0].toLowerCase()!==M.toks[i].s.trim().toLowerCase()).sort((a,b)=>b[1]-a[1]).slice(0,3);
     return `<div class=nnr><span class=tk style="--h:${hue(i)}"><span>${vis(M.toks[i].s)}</span></span><span>${s.map(([w,v])=>`${esc(w)} <b>${v.toFixed(2)}</b>`).join(' · ')}</span></div>`}).join('');
   follow();await wait(1300,true,M);if(!alive())return false;
 
   status(M,'Calcolo l\'attenzione…',true);
-  c=phase(M,'att','Attenzione','In Gemma 3 270M l’attenzione si calcola in 18 livelli, ciascuno con 4 teste: per ogni token, 72 tabelle come quella di Mimmo didattico, una sopra l’altra. È lì che il modello mette in relazione le parole. Questa versione del modello non rende leggibili quei pesi: qui li puoi solo immaginare, ed è anche questo che rende i modelli reali difficili da spiegare.');
-  c.innerHTML=`<div class=g72 aria-hidden=true>${Array.from({length:72},(_,i)=>`<i style="animation-delay:${(i%4)*.08+Math.floor(i/4)*.05}s"></i>`).join('')}</div><p class=ex style="margin-top:8px">18 livelli × 4 teste · illustrazione: i quadrati non mostrano valori reali.</p>`;
-  phSub(M,'att','18 livelli × 4 teste');follow();
+  c=phase(M,'att','Attenzione','In Gemma 3 1B l’attenzione si calcola in 26 livelli, ciascuno con 4 teste: per ogni token, 104 tabelle come quella di Mimmo didattico, una sopra l’altra. È lì che il modello mette in relazione le parole. Questa versione del modello non rende leggibili quei pesi: qui li puoi solo immaginare, ed è anche questo che rende i modelli reali difficili da spiegare.');
+  c.innerHTML=`<div class=g72 aria-hidden=true>${Array.from({length:104},(_,i)=>`<i style="animation-delay:${(i%4)*.08+Math.floor(i/4)*.05}s"></i>`).join('')}</div><p class=ex style="margin-top:8px">26 livelli × 4 teste · illustrazione: i quadrati non mostrano valori reali.</p>`;
+  phSub(M,'att','26 livelli × 4 teste');follow();
   await wait(1300,true,M);return alive();
 }
 async function generateReal(M,prefix,forced,alive){
@@ -992,7 +994,7 @@ function finish(M){
   const p=vprob(Vn),inv=1/p;
   const pr=inv>1e9?'meno di 1 su un miliardo':p>.2?`circa ${(p*100).toFixed(0)}%`:`circa 1 su ${fmt(inv>1e6?Math.round(inv/1e5)*1e5:inv>1e3?Math.round(inv/10)*10:inv)}`;
   M.foot.innerHTML=`Probabilità di estrarre esattamente questa risposta: <b>${pr}</b>. ${L} token${eos?' più il token di fine, che chiude la risposta':''}; ${nt} ${pl(nt,'estratto senza essere il più probabile','estratti senza essere i più probabili')}; ${forks} ${pl(forks,'bivio (sottolineato: toccalo per vedere le alternative)','bivi (sottolineati: toccali per vedere le alternative)')}.`+
-   (M.engine==='real'?' Questa risposta viene da un modello reale con 270 milioni di parametri: le probabilità sono le sue, ma il contenuto può essere sbagliato anche su fatti semplici. Verificalo sempre.':'')+
+   (M.engine==='real'?' Questa risposta viene da un modello reale con circa un miliardo di parametri: le probabilità sono le sue, ma il contenuto può essere sbagliato anche su fatti semplici. Verificalo sempre.':'')+
    (M.engine==='toy'&&M.tp.combos>1?` Con le frasi che conosce, Mimmo può comporre almeno ${fmt(M.tp.combos)} risposte diverse a questa domanda.`:'')+
    (Vn.drift>0?` Al token ${Vn.drift} è stato estratto un token improbabile e la risposta ha lasciato le frasi che Mimmo conosce: è così che nascono testi strani o sbagliati.`:'')+
    (Vn.forked>=0?` Questa versione riparte dalla versione ${Vn.from}, al bivio del token ${Vn.forked+1}, dove la scelta l'hai fatta tu (in blu): i token precedenti sono ereditati e non contano come estrazioni nuove.`:'')+
@@ -1084,7 +1086,7 @@ async function ask(text){
     try{await ensureReal()}catch(e){M.engine='toy'}
     if(!alive())return;
   }
-  M.tag.textContent=M.engine==='real'?'Gemma 3 270M':'Mimmo didattico';
+  M.tag.textContent=M.engine==='real'?'Gemma 3 1B':'Mimmo didattico';
   await wait(500,false);if(!alive())return;
   if(M.engine==='real'){if(!await analyzeReal(M,text,alive))return;await generateReal(M,[],null,alive);return}
   const ok=await analyze(M,text,alive);if(!ok)return;
