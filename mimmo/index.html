@@ -644,7 +644,7 @@ let ENGINE=store.get('e','toy')==='real'?'real':'toy';
 function setEngine(e){if(REAL==='off')e='toy';ENGINE=e;store.set('e',e);document.querySelectorAll('input[name=eng]').forEach(x=>x.checked=x.value===e);$('.pill').textContent=e==='real'?'modello reale · Gemma 3 1B':'modello didattico';$('.disc').textContent=e==='real'?'Mimmo usa ora Gemma 3 1B, un modello reale piccolo che gira nel tuo browser. Non è una persona: può sbagliare, verifica sempre.':'Mimmo è un modello in miniatura costruito per mostrare come lavora un modello linguistico. Non è una persona: le risposte sono simulate e possono essere imprecise.'}
 setEngine(ENGINE);
 if(REAL==='off'){const r=$('input[name=eng][value=real]');r.disabled=true;r.closest('label').querySelector('small').textContent='disponibile nella versione per il web di Mimmo (vedi «Come funziona»): questa pagina non può contenere i file del modello'}
-document.querySelectorAll('input[name=eng]').forEach(x=>x.addEventListener('change',()=>{setEngine(x.value);if(x.value==='real')ensureReal().catch(()=>{})}));
+document.querySelectorAll('input[name=eng]').forEach(x=>x.addEventListener('change',()=>{setEngine(x.value);if(x.value==='real')ensureReal(true).catch(()=>{})}));
 if(ENGINE==='real')setTimeout(()=>ensureReal().catch(()=>{}),300);
 
 /* ---------- conversazione ---------- */
@@ -864,14 +864,15 @@ async function loadReal(prog){
   return{T,tok,model,emb,Samp,wOf};
 }
 const MB=b=>(b/1e6).toFixed(0);
-function ensureReal(){
-  if(Rload)return Rload;
-  const L=$('#load');L.hidden=false;L.classList.remove('err');
+function ensureReal(show){
+  const L=$('#load');
+  if(Rload){if(show&&R){L.hidden=false;L.classList.remove('err');$('#ldB').classList.remove('ind');$('#ldB').style.width='100%';$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';clearTimeout(L._t);L._t=setTimeout(()=>{L.hidden=true},2200)}return Rload}
+L.hidden=false;L.classList.remove('err');
   $('#ldT').textContent='Scarico il modello reale';$('#ldN').textContent='';$('#ldB').style.width='0%';$('#ldB').classList.remove('ind');
   Rload=loadReal(off=>{
     if(off<0){$('#ldT').textContent='Preparo il modello (può richiedere un minuto)…';$('#ldN').textContent='';$('#ldB').classList.add('ind');$('#ldB').style.width='100%';return}
     $('#ldB').style.width=(off/DATA_SIZE*100).toFixed(1)+'%';$('#ldN').textContent=`${MB(off)} / ${MB(DATA_SIZE)} MB`;
-  }).then(r=>{R=r;$('#ldB').classList.remove('ind');$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';setTimeout(()=>{L.hidden=true},2200);return r})
+  }).then(r=>{R=r;$('#ldB').classList.remove('ind');$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';clearTimeout(L._t);L._t=setTimeout(()=>{L.hidden=true},2200);return r})
   .catch(e=>{Rload=null;L.classList.add('err');$('#ldB').classList.remove('ind');$('#ldT').textContent='Non riesco a caricare il modello reale su questo dispositivo';$('#ldN').textContent=String(e.message||e).slice(0,140);setEngine('toy');throw e});
   return Rload;
 }
