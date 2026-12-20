@@ -127,6 +127,7 @@
 --sans:Inter,"Helvetica Neue",Arial,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 --r:10px;--colw:1240px}
 *{box-sizing:border-box;min-width:0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow:clip;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -305,8 +306,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy);flex:none}
 .fr button:hover{border-color:var(--orange);background:var(--orange-t)}
 .fr em{border:0;background:none;color:var(--green-d);font-weight:600}
 /* finestre informazioni e attività */
-.ov{position:fixed;inset:0;z-index:20;background:rgba(22,34,54,.45);display:grid;place-items:center;padding:16px}
-.ov[hidden]{display:none}
+.ov{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:transparent;color:inherit;padding:16px}
+.ov[open]{display:grid;place-items:center}
+.ov:modal{overscroll-behavior:contain}
+.ov::backdrop{background:rgba(22,34,54,.45);overflow:hidden;overscroll-behavior:contain}
 .dlg{background:var(--bg);border-radius:14px;border:1px solid var(--ln);max-width:760px;width:100%;max-height:calc(100% - 20px);overflow-y:auto;padding:24px clamp(16px,4vw,36px)}
 .dlg h2{font-size:clamp(24px,3.6vw,30px);line-height:1.15;margin:0 0 12px;letter-spacing:-.015em;color:var(--navy)}
 .dlg h3{font-size:16px;margin:20px 0 4px;color:var(--navy)}
@@ -389,7 +392,8 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 <footer class="credits"><span>Mimmo · CREMIT, Università Cattolica del Sacro Cuore</span><button class="lnk" id="crB" type="button">Crediti e contatti</button></footer></main>
 <footer class="dock"><div class="composer">
 <div class="sugg" id="sugg"></div>
-<div class="load" id="load" hidden><div class="lt"><b id="ldT">Scarico il modello reale</b><span id="ldN"></span></div><div class="pbar"><i id="ldB"></i></div><p>Circa 910 MB: 859 MB di pesi, 28 MB di motore di calcolo, 20 MB di vocabolario. Il browser prova a conservarli, così la volta successiva parte più in fretta. Puoi continuare a usare Mimmo didattico nel frattempo.</p></div>
+<div class="vh" id="sr" aria-live="polite"></div>
+<div class="load" id="load" hidden><div class="lt"><b id="ldT">Scarico il modello reale</b><span id="ldN"></span></div><div class="pbar" id="ldP" role="progressbar" aria-label="Caricamento del modello reale" aria-valuemin="0" aria-valuemax="100"><i id="ldB"></i></div><p>Circa 910 MB: 859 MB di pesi, 28 MB di motore di calcolo, 20 MB di vocabolario. Il browser prova a conservarli, così la volta successiva parte più in fretta. Puoi continuare a usare Mimmo didattico nel frattempo.</p></div>
 <div class="pop" id="par" hidden>
 <fieldset class="eng"><legend>Motore</legend>
 <label class="ck"><input type="radio" name="eng" value="toy"><span>Mimmo didattico<small>trasparente: frasi scritte a mano, ogni numero è leggibile</small></span></label>
@@ -411,21 +415,21 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 
 <div class="fork" id="fork" hidden role="dialog" aria-label="Alternative a questo passo" tabindex="-1"></div>
 
-<div class="ov" id="ovc" hidden><div class="dlg cr" role="dialog" aria-modal="true" aria-labelledby="crT">
+<dialog class="ov" id="ovc" aria-labelledby="crT"><div class="dlg cr">
 <button class="gh x" type="button" data-close>Chiudi</button>
 <span class="hlogo" role="img" aria-label="Logo di Mimmo"></span>
 <h2 id="crT">Crediti</h2>
 <p>A cura di Angelo Bertolone, pedagogista e media educator, membro del CREMIT (Centro di Ricerca sull’Educazione ai Media, all’Innovazione e alla Tecnologia) dell’Università Cattolica del Sacro Cuore. La web app è nata per le attività formative del Centro.</p>
 <p>L’intelligenza artificiale generativa è stata usata come supporto nella scrittura del codice. L’autore ha ideato i contenuti e definito le scelte educative, ha guidato la revisione del codice attraverso prompt successivi e ne ha verificato il funzionamento con prove d’uso.</p>
 <p>Contatti: <a href="mailto:angelo.bertolone@unicatt.it">angelo.bertolone@unicatt.it</a></p>
-</div></div>
-<div class="ov" id="ova" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="actT">
+</div></dialog>
+<dialog class="ov" id="ova" aria-labelledby="actT"><div class="dlg">
 <button class="gh x" type="button" data-close>Chiudi</button>
 <h2 id="actT">Attività da fare con Mimmo</h2>
 <p>Svolgile nell'ordine che preferisci. Spunta quelle completate e scrivi le tue risposte sul quaderno: ti serviranno nella discussione in classe.</p>
 <ol class="tasks" id="tasks"></ol>
-</div></div>
-<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+</div></dialog>
+<dialog class="ov" id="ov" aria-labelledby="dlgT"><div class="dlg">
 <button class="gh x" id="dlgX" type="button">Chiudi</button>
 <h2 id="dlgT">Come funziona Mimmo</h2>
 <p>Ogni risposta passa per quattro fasi, che compaiono una dopo l'altra nel blocco «Dentro il modello».</p>
@@ -452,7 +456,7 @@ input[type=radio]{width:20px;height:20px;accent-color:var(--navy);flex:none;marg
 <p>Sennrich, R., Haddow, B., &amp; Birch, A. (2016). Neural machine translation of rare words with subword units. In <i>Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics</i> (pp. 1715–1725).</p>
 <p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). Attention is all you need. <i>Advances in Neural Information Processing Systems, 30</i>.</p>
 </div>
-</div></div>
+</div></dialog>
 
 <script>
 {
@@ -656,7 +660,7 @@ $('#sugg').innerHTML=SUGG.map(s=>`<button type=button>${esc(s)}</button>`).join(
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!BUSY)ask(b.textContent)});
 const q=$('#q');
 q.addEventListener('input',()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px'});
-q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#f').requestSubmit()}});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(e.isComposing||e.keyCode===229)return;$('#f').requestSubmit()}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();if(BUSY||!q.value.trim())return;const t=q.value;q.value='';q.style.height='auto';ask(t)});
 let HALT=false,onStop=null;
 function setBusy(b){BUSY=b;$('#send').disabled=b;if(!b){$('#stop').hidden=true;onStop=null}$('#app').classList.toggle('busy',b);if(!b)document.querySelectorAll('.msg.a.live').forEach(e=>e.classList.remove('live'))}
@@ -808,9 +812,12 @@ const isEosId=id=>id===1||id===106;
 let R=null,Rload=null,GEN=Promise.resolve();
 async function loadReal(prog){
   const base=new URL('./',location.href).href,remote=REAL==='remote';
-  const T=await import(remote?CDN_T+'transformers.min.js':base+'lib/transformers.min.js');
+  /* file da jsDelivr verificati con SRI: se non corrispondono all'impronta attesa, il browser li rifiuta */
+  const SRI={'transformers.min.js':'sha384-xFDNfwR3J/vPYzGjMr1VSM8LHIcA+ii2Ha4x+6WAuISKpT9I0dxgF/mVQW+I0kSd','ort-wasm-simd-threaded.jsep.mjs':'sha384-nvWLxdeiWbA+fFeE6qrofH8GNTzogS0wMzbtE+5FpSdY9eJVD9XAw02CuIR67LOV','ort-wasm-simd-threaded.jsep.wasm':'sha384-M3enaJRpYo4Wu07MxfAZnkbeFbm4uWtNn6W27Taw+akrBXSqWBJ45eyQ+zqre5tC'};
+  const sriURL=async(cdn,f,type)=>{const r=await fetch(cdn+f,{integrity:SRI[f],mode:'cors'});if(!r.ok)throw new Error(`download non riuscito: HTTP ${r.status}`);return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type}))};
+  const T=await import(remote?await sriURL(CDN_T,'transformers.min.js','text/javascript'):base+'lib/transformers.min.js');
   T.env.allowRemoteModels=false;T.env.allowLocalModels=true;T.env.localModelPath='./';T.env.useBrowserCache=false;
-  const w=T.env.backends.onnx.wasm;const lb=remote?CDN_O:base+'lib/';w.wasmPaths={mjs:lb+'ort-wasm-simd-threaded.jsep.mjs',wasm:lb+'ort-wasm-simd-threaded.jsep.wasm'};w.numThreads=self.crossOriginIsolated?Math.max(1,Math.min(4,navigator.hardwareConcurrency||1)):1;w.proxy=true; /* calcolo in un worker: la pagina resta reattiva */
+  const w=T.env.backends.onnx.wasm;const lb=base+'lib/';w.wasmPaths=remote?{mjs:await sriURL(CDN_O,'ort-wasm-simd-threaded.jsep.mjs','text/javascript'),wasm:await sriURL(CDN_O,'ort-wasm-simd-threaded.jsep.wasm','application/wasm')}:{mjs:lb+'ort-wasm-simd-threaded.jsep.mjs',wasm:lb+'ort-wasm-simd-threaded.jsep.wasm'};w.numThreads=self.crossOriginIsolated?Math.max(1,Math.min(4,navigator.hardwareConcurrency||1)):1;w.proxy=true; /* calcolo in un worker: la pagina resta reattiva */
   const emb={};
   async function getCached(url,onp){
     let c=null;try{caches.delete('mimmo-gemma-v1').catch(()=>{});c=await caches.open('mimmo-gemma-1b-v1')}catch(e){}
@@ -864,16 +871,18 @@ async function loadReal(prog){
   return{T,tok,model,emb,Samp,wOf};
 }
 const MB=b=>(b/1e6).toFixed(0);
+const say=t=>{const r=$('#sr');r.textContent='';setTimeout(()=>{r.textContent=t},60)}; /* annunci per i lettori di schermo */
+const ldVal=v=>{const b=$('#ldP');if(v==null)b.removeAttribute('aria-valuenow');else b.setAttribute('aria-valuenow',String(Math.round(v)))};
 function ensureReal(show){
   const L=$('#load');
   if(Rload){if(show&&R){L.hidden=false;L.classList.remove('err');$('#ldB').classList.remove('ind');$('#ldB').style.width='100%';$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';clearTimeout(L._t);L._t=setTimeout(()=>{L.hidden=true},2200)}return Rload}
 L.hidden=false;L.classList.remove('err');
-  $('#ldT').textContent='Scarico il modello reale';$('#ldN').textContent='';$('#ldB').style.width='0%';$('#ldB').classList.remove('ind');
+  $('#ldT').textContent='Scarico il modello reale';$('#ldN').textContent='';ldVal(0);$('#ldB').style.width='0%';$('#ldB').classList.remove('ind');
   Rload=loadReal(off=>{
-    if(off<0){$('#ldT').textContent='Preparo il modello (può richiedere un minuto)…';$('#ldN').textContent='';$('#ldB').classList.add('ind');$('#ldB').style.width='100%';return}
-    $('#ldB').style.width=(off/DATA_SIZE*100).toFixed(1)+'%';$('#ldN').textContent=`${MB(off)} / ${MB(DATA_SIZE)} MB`;
-  }).then(r=>{R=r;$('#ldB').classList.remove('ind');$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';clearTimeout(L._t);L._t=setTimeout(()=>{L.hidden=true},2200);return r})
-  .catch(e=>{Rload=null;L.classList.add('err');$('#ldB').classList.remove('ind');$('#ldT').textContent='Non riesco a caricare il modello reale su questo dispositivo';$('#ldN').textContent=String(e.message||e).slice(0,140);setEngine('toy');throw e});
+    if(off<0){ldVal(null);$('#ldT').textContent='Preparo il modello (può richiedere un minuto)…';$('#ldN').textContent='';$('#ldB').classList.add('ind');$('#ldB').style.width='100%';return}
+    ldVal(off/DATA_SIZE*100);$('#ldB').style.width=(off/DATA_SIZE*100).toFixed(1)+'%';$('#ldN').textContent=`${MB(off)} / ${MB(DATA_SIZE)} MB`;
+  }).then(r=>{R=r;ldVal(100);say('Modello reale pronto');$('#ldB').classList.remove('ind');$('#ldT').textContent='Modello reale pronto';$('#ldN').textContent='Gemma 3 1B';clearTimeout(L._t);L._t=setTimeout(()=>{L.hidden=true},2200);return r})
+  .catch(e=>{Rload=null;L.classList.add('err');$('#ldB').classList.remove('ind');$('#ldT').textContent='Non riesco a caricare il modello reale su questo dispositivo';say('Non riesco a caricare il modello reale: torno al motore didattico');$('#ldN').textContent=String(e.message||e).slice(0,140);setEngine('toy');throw e});
   return Rload;
 }
 function embR(id){
@@ -989,7 +998,7 @@ function renderAnswer(M){
 }
 function finish(M){
   const Vn=M.versions[M.cur],n=M.versions.length;
-  M.el.classList.add('done');renderAnswer(M);
+  M.el.classList.add('done');renderAnswer(M);say('Mimmo ha risposto: '+M.ans.textContent.trim());
   const L=Vn.steps.filter(s=>s.r.pick.w!==EOS).length,forks=Vn.steps.filter(s=>s.r.rows[0].p<.85).length,nt=Vn.steps.filter(s=>s.r.rank>0).length;
   const ex=Vn.steps.filter(s=>!s.inh&&!s.r.forced).length,eos=Vn.steps.at(-1)?.r.pick.w===EOS,pl=(n,a,b)=>n===1?a:b;
   status(M,`Dentro il modello · ${M.toks.length} token letti · ${ex} ${pl(ex,'estrazione','estrazioni')}${Vn.forked>=0?pl(ex,' nuova',' nuove'):''}`,false);
@@ -1034,13 +1043,11 @@ function renderTasks(){
 }
 renderTasks();
 $('#tasks').addEventListener('change',e=>{const i=+e.target.dataset.i;done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);try{localStorage.setItem('minimo-tasks',JSON.stringify(done))}catch(err){}renderTasks()});
-$('#actB').addEventListener('click',()=>{$('#ova').hidden=false;$('#ova [data-close]').focus()});
-$('#ova').addEventListener('click',e=>{if(e.target.id==='ova'||e.target.closest('[data-close]'))$('#ova').hidden=true});
-let crFrom=null;const crClose=()=>{if($('#ovc').hidden)return;$('#ovc').hidden=true;crFrom?.focus()};
-$('#crB').addEventListener('click',e=>{crFrom=e.currentTarget;$('#ovc').hidden=false;$('#ovc [data-close]').focus()});
-$('#ovc').addEventListener('click',e=>{if(e.target.id==='ovc'||e.target.closest('[data-close]'))crClose()});
-addEventListener('keydown',e=>{if(e.key==='Escape')crClose()});
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#ova').hidden=true});
+/* finestre: <dialog> nativo (pagina inerte, focus contenuto, Esc e ritorno del focus gestiti dal browser) */
+const dlgOpen=(d,f)=>{if(!d.open)d.showModal();f?.focus()};
+$('#actB').addEventListener('click',()=>dlgOpen($('#ova'),$('#ova [data-close]')));
+$('#crB').addEventListener('click',()=>dlgOpen($('#ovc'),$('#ovc [data-close]')));
+['#ova','#ovc'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===e.currentTarget||e.target.closest('[data-close]'))e.currentTarget.close()}));
 function tryLine(M,Vn){
   const n=M.versions.length;let t;
   const ws=Vn.steps.slice(-16).map(s=>s.r.pick.w.trim()).filter(Boolean);
@@ -1076,7 +1083,7 @@ fork.addEventListener('click',e=>{
   const sn=s.snap,st={...sn,q:[...sn.q],ctx:[...sn.ctx]};
   generate(M,st,alt.w,Vn.steps.slice(0,i),al);
 });
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeFork();$('#ov').hidden=true;$('#par').hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeFork();$('#par').hidden=true}});
 main.addEventListener('scroll',()=>{if(!fork.contains(document.activeElement))closeFork()});
 thread.addEventListener('keydown',e=>{const sp=e.target.closest?.('.done .gt.bivio');if(!sp||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();openFork(sp.closest('.msg')._M,+sp.dataset.i,sp);(fork.querySelector('button')||fork).focus()});
 fork.addEventListener('keydown',e=>{if(e.key==='Escape'){const sp=fork._ctx?.sp;closeFork();sp?.focus()}});
@@ -1101,9 +1108,9 @@ $('#stop').addEventListener('click',()=>{if(!BUSY)return;HALT=true;release();onS
 $('#newB').addEventListener('click',()=>{RUN++;release();setBusy(false);closeFork();
   thread.innerHTML=`<div class="hello" id="hello"><span class="hlogo" role="img" aria-label="Logo di Mimmo"></span><h1>Ciao! Cosa vuoi chiedermi?</h1><p class=me>Mi chiamo Mimmo, ma non sono una persona: scelgo parole a caso, guidato dalla probabilità.</p><p>Mentre ti rispondo puoi guardare dentro di me: il tuo messaggio diventa token, poi vettori, poi una catena di estrazioni casuali guidate dalla probabilità. Fai due volte la stessa domanda e osserva se la risposta cambia.</p></div>`;
   $('#sugg').hidden=false;q.focus()});
-$('#howB').addEventListener('click',()=>{$('#ov').hidden=false;$('#dlgX').focus()});
-$('#dlgX').addEventListener('click',()=>{$('#ov').hidden=true});
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')e.currentTarget.hidden=true});
+$('#howB').addEventListener('click',()=>dlgOpen($('#ov'),$('#dlgX')));
+$('#dlgX').addEventListener('click',()=>$('#ov').close());
+$('#ov').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 }
 </script>
 </body>
