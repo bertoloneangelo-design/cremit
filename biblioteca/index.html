@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La biblioteca</title>
+<meta name="claude:search" content="Ambiente 3D esplorabile in prima persona: una biblioteca gotica con scaffali, vetrate scritte, candele e pagine in volo. Si cammina lungo la navata e la luce cambia dalla notte al tramonto, al bianco freddo, all'oro. È la scena di un serious game sull'AI literacy in progettazione, ancora senza attività.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="stile.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="scena" tabindex="0" aria-label="Biblioteca gotica in 3D. Frecce o WASD per camminare, Q ed E per girare lo sguardo."></canvas>
+<div id="ombra" aria-hidden="true"></div>
+
+<main id="inizio">
+  <h1>La biblioteca</h1>
+  <p id="stato" role="status">Preparazione della scena…</p>
+  <button id="entra" disabled>Entra</button>
+  <p class="aiuto tastiera">Cammina con le frecce o WASD. Trascina per guardarti intorno, oppure usa Q ed E.</p>
+  <p class="aiuto tocco">Cammina con il cerchio in basso a sinistra. Trascina sul resto dello schermo per guardarti intorno.</p>
+</main>
+
+<nav id="luoghi" aria-label="Luoghi della biblioteca" hidden></nav>
+<button id="qualita" aria-pressed="false" hidden>Grafica leggera</button>
+<div id="leva" hidden aria-hidden="true"><i></i></div>
+<noscript><p>Per vedere la biblioteca serve JavaScript.</p></noscript>
+<script type="module" src="scena.js"></script>
+</body>
+</html>

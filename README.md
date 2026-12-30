@@ -9,6 +9,7 @@ Indirizzo: `https://bertoloneangelo-design.github.io/cremit/mimmo/`
 - `mimmo/index.html`: l'applicazione, in un unico file.
 - `mimmo/sw.js`: service worker che aggiunge le intestazioni COOP e COEP, che GitHub Pages non permette di impostare; servono al modello reale per calcolare su più thread. Al primo accesso la pagina si ricarica una volta.
 - `mimmo/fonts/`: caratteri Inter e JetBrains Mono, ospitati qui per non contattare server esterni all'apertura della pagina (licenza SIL Open Font License 1.1, testi inclusi).
+- `biblioteca/`: ambiente 3D esplorabile di un serious game sull'AI literacy in progettazione (per ora senza attività). Usa Three.js 0.180 (licenza MIT) e il carattere EB Garamond (SIL OFL 1.1), entrambi ospitati qui; non contatta server esterni.
 - `index.html`: reindirizza a `mimmo/`.
 - `GUIDA-DOCENTI.md`: guida per i docenti che vogliono usare Mimmo in classe.
 
