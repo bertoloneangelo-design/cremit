@@ -1,0 +1,9 @@
+#ombra{background:radial-gradient(ellipse at center,transparent 60%,rgba(3,3,8,.5))}
+#banco{position:fixed;top:14px;left:14px;max-width:calc(100% - 28px)}
+#banco summary{display:inline-block;cursor:pointer;padding:6px 12px;font-size:16px;background:rgba(16,11,10,.72);border-radius:4px}
+#banco summary::before{content:"+ "}#banco[open] summary::before{content:"− "}
+#banco [role=group]{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#banco button{font-size:16px;padding:6px 12px}
+#banco>button{margin-top:8px}
+#banco button[aria-pressed=true]{background:#ffdf9c;color:#23160a;border-color:#ffdf9c}
+#dati{margin:6px 0 0;font-size:16px;text-shadow:0 1px 5px #000;font-variant-numeric:tabular-nums}
