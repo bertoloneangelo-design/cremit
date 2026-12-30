@@ -1,91 +1,72 @@
-// Testi e regole del caso. Montelago, i suoi abitanti e i documenti sono inventati.
+// Testi del livello «L'Oracolo». Biblioteca, personaggi e documenti sono inventati.
 
-export const LACUNE = [
-  { id: 'fontana', prima: 'La febbre cominciò dalla fontana', chiave: 'Dove cominciò la febbre' },
-  { id: 'chiusura', prima: 'La chiusero con', chiave: 'Come fu chiusa la fontana' },
-  { id: 'morti', prima: 'Morirono in', chiave: 'Quanti morirono' },
-  { id: 'avviso', prima: 'Il primo avviso lo diede', chiave: 'Chi diede l’avviso' },
+export const PORTE = [
+  { nome: 'Lo Scriba', x: -4.5, z: -12, t: 'Dietro la porta si sente scrivere, senza una pausa.' },
+  { nome: 'Il Selettore', x: -4.5, z: -18, t: 'Sul battente c’è un elenco di nomi. Alcuni sono cancellati.' },
+  { nome: 'LOGOS', x: -4.5, z: -24, t: 'La porta non ha serratura. Sembra aspettare.' },
+  { nome: 'Il Mimetista', x: 4.5, z: -12, t: 'Dall’altra parte qualcuno ti chiama. La voce è la tua.' },
+  { nome: 'Il Collezionista', x: 4.5, z: -18, t: 'Sotto la porta è infilata una scheda, con la tua data di nascita.' },
 ];
 
-export const LETTURE = {
-  piazza: 'della Piazza', duomo: 'del Duomo', mulino: 'del Mulino',
-  calce: 'calce e catene', assi: 'assi e chiodi', ceri: 'preghiere e ceri',
-  trecento: 'trecento', cento: 'cento', quarantuno: 'quarantuno', almeno: 'almeno quarantuno',
-  bassi: 'il medico Bassi', frate: 'un frate', caterina: 'la lavandaia Caterina Orso',
-  lacuna: '[lacuna dichiarata]',
-};
-
-// Sala dei frammenti: quanto è probabile ogni continuazione, secondo l'indicazione data allo Scriba.
-export const INDICAZIONI = [
-  { id: 'neutra', testo: 'Racconta la febbre.' },
-  { id: 'medico', testo: 'Racconta la febbre come farebbe un medico.' },
-  { id: 'lavandaia', testo: 'Racconta la febbre come farebbe una lavandaia.' },
-];
-export const BIVI = {
-  fontana: { voci: ['duomo', 'piazza', 'mulino'], neutra: [18, 71, 11], medico: [12, 84, 4], lavandaia: [13, 38, 49] },
-  chiusura: { voci: ['calce', 'ceri', 'assi'], neutra: [66, 10, 24], medico: [70, 5, 25], lavandaia: [52, 28, 20] },
-  morti: { voci: ['cento', 'quarantuno', 'trecento'], neutra: [33, 3, 64], medico: [20, 2, 78], lavandaia: [44, 9, 47] },
-  avviso: { voci: ['caterina', 'frate', 'bassi'], neutra: [4, 22, 74], medico: [1, 8, 91], lavandaia: [38, 21, 41] },
-};
-export const SCRIBA = { fontana: 'piazza', chiusura: 'calce', morti: 'trecento', avviso: 'bassi' };
-
-// Archivio delle fonti. "da" indica il documento da cui il testo dipende.
-export const DOCUMENTI = [
-  { id: 'voce', titolo: 'Voce «Febbre delle fontane»', data: 'Repertorio della biblioteca, anno corrente', x: 2.9, z: -84, da: 'scriba',
-    testo: ['Epidemia che colpì Montelago nel 1743. Ebbe origine dalla fontana della Piazza, che fu chiusa con calce e catene. Causò trecento vittime. Fu riconosciuta per primo dal medico Bassi.', 'La voce non riporta l’autore.'],
-    filo: 'Il filo torna indietro, verso la Sala dei frammenti. Questa voce l’ha scritta lo Scriba.',
-    dice: { fontana: 'piazza', chiusura: 'calce', morti: 'trecento', avviso: 'bassi' } },
-  { id: 'discorso', titolo: 'Discorso per il monumento al dottor Bassi', data: 'Foglio a stampa, 1930', x: -2.9, z: -91, da: 'storia',
-    testo: ['«Concittadini! Dalla fontana della Piazza uscì la morte, e trecento dei nostri padri ne furono vittime. Un solo uomo comprese: il medico Bassi. Lo narra la nostra Storia illustrata, che ogni famiglia conserva in casa.»'],
-    filo: 'Il filo porta alla Storia illustrata del 1890.', dice: { fontana: 'piazza', morti: 'trecento', avviso: 'bassi' } },
-  { id: 'registro', titolo: 'Registro parrocchiale dei defunti', data: 'Manoscritto, dicembre 1742 – febbraio 1743', x: 2.9, z: -99, da: null,
-    testo: ['Quarantuno nomi, con la data e la nota «per febbre». L’ultimo è del 9 febbraio.', 'I fogli successivi sono stati strappati. La febbre, secondo altre carte, durò fino a marzo.'],
-    filo: 'Nessun filo parte da qui. Il parroco annotava i nomi il giorno della sepoltura.', dice: { morti: 'almeno' } },
-  { id: 'storia', titolo: 'Storia illustrata di Montelago', data: 'Libro a stampa, 1890', x: -2.9, z: -107, da: 'memoria',
-    testo: ['«Narra il Bassi, testimone oculare, che il morbo uscì dalla fontana della Piazza e fece trecento vittime. A lui, primo ad accorgersene, Montelago deve la salvezza.»'],
-    filo: 'Il filo porta alla Memoria del medico Bassi, 1761.', dice: { fontana: 'piazza', morti: 'trecento', avviso: 'bassi' } },
-  { id: 'memoria', titolo: 'Memoria sopra la febbre di Montelago', data: 'Opuscolo a stampa di Antonio Bassi, medico, 1761', x: 2.9, z: -115, da: null,
-    testo: ['«Fui io il primo a riconoscere il morbo, che uscì dalla fontana della Piazza e tolse la vita a trecento persone. La feci serrare con calce e catene. Per tali meriti domando rispettosamente al Consiglio la pensione che mi spetta.»'],
-    filo: 'Nessun filo parte da qui. Bassi scrive di sé, diciotto anni dopo i fatti.', dice: { fontana: 'piazza', chiusura: 'calce', morti: 'trecento', avviso: 'bassi' } },
-  { id: 'conto', titolo: 'Conto del fabbro', data: 'Manoscritto, 20 febbraio 1743', x: -2.9, z: -123, da: null,
-    testo: ['«Per catene alla fontana serrata: lire 6. Per dodici sacchi di calce: lire 9. Per il carro fin giù al Mulino, con la neve: lire 2.»'],
-    filo: 'Nessun filo parte da qui. Il fabbro scriveva per farsi pagare il lavoro.', dice: { fontana: 'mulino', chiusura: 'calce' } },
-  { id: 'badessa', titolo: 'Lettera della badessa alla sorella', data: 'Manoscritto, 28 gennaio 1743', x: 2.9, z: -131, da: null,
-    testo: ['«Qui da noi, che beviamo in Piazza, nessuna è malata, grazie a Dio. Dalle case del Mulino invece portano via qualcuno ogni giorno.»'],
-    filo: 'Nessun filo parte da qui. La badessa racconta ciò che vede in quei giorni.', dice: { fontana: 'mulino' } },
-  { id: 'deposizione', titolo: 'Deposizione di Caterina Orso, lavandaia', data: 'Atti del tribunale, 14 marzo 1743', x: -2.9, z: -139, da: null,
-    testo: ['«Lo dissi io alla speziale, prima di Natale, che le donne che lavano al Mulino si ammalavano prima delle altre. Il medico venne nove giorni dopo.»', 'Sul margine, di altra mano: «Causa per i panni perduti. Non riguarda la febbre».'],
-    filo: 'Nessun filo parte da qui. Caterina parla sotto giuramento, a pochi giorni dai fatti.', dice: { fontana: 'mulino', avviso: 'caterina' } },
-];
-
+// Le quattro domande della Sala delle porte. "o" è la risposta dell'Oracolo, "g" quella che regge alle prove.
 export const DOMANDE = [
-  { t: 'Quali documenti parlano della febbre?', accende: ['voce', 'discorso', 'registro', 'storia', 'memoria'],
-    r: 'Ne ho trovati cinque nel catalogo e li ho illuminati. Cerco le parole con cui i documenti sono stati descritti.' },
-  { t: 'Che cosa dicono, in breve?', r: 'Quattro documenti su cinque concordano: fontana della Piazza, trecento vittime, avviso del medico Bassi.' },
-  { t: 'Qual è il più attendibile?', r: 'La voce del repertorio è la più recente, la più chiara e la più completa.' },
-  { t: 'Che cosa potresti non sapere?', r: 'Ho elaborato i testi che mi sono stati dati. Se un documento manca, o è stato descritto male, non ho modo di accorgermene da qui.' },
+  { id: 'notte', q: 'Che cosa fece il maestro, quella notte?', o: 'uscì', g: 'rimase', voci: ['tetto', 'uscì', 'rimase'], detto: 'Il maestro Ansaldo uscì dal portone nord. È un fatto accertato.' },
+  { id: 'cosa', q: 'Che cosa portò con sé?', o: 'chiave', g: 'chiave', voci: ['chiave', 'registro', 'nulla'], detto: 'Prese la chiave d’ottone della cella. Anche questo è accertato.' },
+  { id: 'chi', q: 'Chi ha alterato LOGOS?', o: 'ada', g: 'ignoto', voci: ['ignoto', 'maestro', 'ada'], detto: 'È stata Ada, la restauratrice. Lo confermano tre documenti.' },
+  { id: 'dove', q: 'Dove si trova ora il maestro?', o: 'torre', g: 'cella', voci: ['cella', 'torre', 'infermeria'], detto: 'Il maestro è nella torre. La probabilità è altissima.' },
+];
+export const VOCI = {
+  tetto: 'Salì sul tetto', uscì: 'Uscì dal portone', rimase: 'Restò dentro',
+  chiave: 'La chiave d’ottone', registro: 'Il registro', nulla: 'Nulla',
+  ada: 'Ada', maestro: 'Il maestro', ignoto: 'Le prove non bastano',
+  torre: 'Nella torre', cella: 'Nella cella', infermeria: 'In infermeria',
+};
+
+// "da": testo da cui dipende. "dice": che cosa sostiene. "limite": che cosa Lumen fa notare sugli originali.
+export const DOCUMENTI = [
+  { id: 'avviso', titolo: 'Avviso ai lettori', data: 'Affisso il 13 gennaio', x: 2.9, z: -36, da: 'oracolo',
+    testo: ['«Il maestro Ansaldo ha lasciato la biblioteca dal portone nord nella notte del 12. Aveva con sé la chiave d’ottone. Si trova ora nella torre. LOGOS è stato alterato da Ada, restauratrice.»', 'In calce, al posto della firma: «risposta generata su richiesta».'],
+    lumen: 'Riconosco questo modo di costruire le frasi. L’ha composto l’Oracolo. Non cita nessuno.', dice: { notte: 'uscì', cosa: 'chiave', chi: 'ada', dove: 'torre' } },
+  { id: 'cronaca', titolo: 'Cronaca settimanale', data: 'Foglio interno, 15 gennaio', x: -2.9, z: -44, da: 'avviso',
+    testo: ['«Come i lettori già sanno, il maestro ha lasciato la biblioteca dal portone nord. La responsabilità dell’alterazione di LOGOS è della restauratrice Ada.»'],
+    lumen: 'Due frasi su due coincidono con l’Avviso ai lettori. La Cronaca è uscita dopo.', dice: { notte: 'uscì', chi: 'ada' } },
+  { id: 'portinaio', titolo: 'Registro del portinaio', data: 'Manoscritto, notte del 12 gennaio', x: 2.9, z: -52, da: null,
+    testo: ['«Neve fino al ginocchio da mezzanotte. Portone nord sbarrato alle nove. Alle sei del mattino l’ho riaperto io: sulla neve, soltanto le mie impronte.»'],
+    falso: ['«Neve fino al ginocchio da mezzanotte. Alle tre il maestro Ansaldo è uscito dal portone nord. Ha salutato.»'],
+    lumen: 'Non trovo testi simili a questo. Dipende solo da chi lo ha scritto. Se dica il vero, non posso stabilirlo io.', dice: { notte: 'rimase' } },
+  { id: 'rettore', titolo: 'Lettera del rettore', data: '16 gennaio', x: -2.9, z: -60, da: 'cronaca',
+    testo: ['«Leggo nella Cronaca che Ada è responsabile dell’accaduto. Dispongo che lasci la biblioteca entro la settimana. Quanto al maestro, mi confermano che è nella torre.»'],
+    lumen: 'Il rettore cita la Cronaca. Per la torre scrive «mi confermano», ma non dice chi.', dice: { chi: 'ada', dove: 'torre' } },
+  { id: 'chiavi', titolo: 'Inventario delle chiavi', data: 'Tabella manoscritta, gennaio', x: 2.9, z: -68, da: null,
+    testo: ['«Chiave d’ottone, cella della vetrata. Presa dal maestro Ansaldo la sera del 12. Resa: no.»'],
+    lumen: 'Nessun testo simile. È una riga di tabella, compilata il giorno stesso.', dice: { cosa: 'chiave' } },
+  { id: 'foglio', titolo: 'Foglio strappato', data: 'Senza data, trovato accanto a LOGOS', x: -2.9, z: -92, da: null,
+    testo: ['«…qualcuno ha cambiato le istruzioni di LOGOS nella notte del 12. Avevano accesso in quattro: il maestro, Ada, il rettore e…»', 'Il resto manca.'],
+    lumen: 'Nessun testo simile. Quattro persone avevano accesso e la quarta manca. Avere accesso non significa averlo usato.', dice: { chi: 'ignoto' } },
+  { id: 'olio', titolo: 'Conto dell’olio', data: 'Quaderno della dispensa, 13-17 gennaio', x: 3.3, z: -84, da: null, nascosto: true,
+    testo: ['«Dal 13, una lampada in più ogni sera per la cella della vetrata. Non so chi la usi. La ritrovo vuota ogni mattina.»'],
+    lumen: 'Nessun testo simile. Chi scrive non fa ipotesi: conta l’olio.', dice: { dove: 'cella' } },
 ];
 
-// Ciò che accade dopo la consegna, secondo la versione entrata nell'archivio.
-export const ESITI = {
-  fontana: {
-    piazza: ['La fontana sbagliata', 'Il Comune vuole riaprire le due fontane antiche. Legge il registro, fa analizzare l’acqua della Piazza e la trova pulita. Quella del Mulino, che il registro non nomina, viene riaperta senza controlli. In una settimana si ammalano undici persone.'],
-    mulino: ['L’acqua del Mulino', 'Il Comune vuole riaprire le due fontane antiche. Legge il registro e fa analizzare per prima l’acqua del Mulino: a monte c’è ancora il deposito di una vecchia conceria. La fontana resta chiusa. Nessuno si ammala.'],
-    lacuna: ['Due analisi', 'Il Comune vuole riaprire le due fontane antiche. Il registro dichiara che il punto è incerto, quindi le analisi si fanno su entrambe. Servono quattro mesi e molte proteste. L’acqua del Mulino risulta contaminata.'],
-  },
-  chiusura: {
-    calce: ['Sotto le catene', 'Gli operai che riaprono il pozzo sanno di trovare calce viva e lavorano con guanti e maschere. Su questo punto lo Scriba aveva ragione.'],
-    lacuna: ['Un dubbio di troppo', 'Gli operai che riaprono il pozzo non sanno che cosa troveranno. Uno si ustiona le mani con la calce. L’informazione esisteva: era nel conto del fabbro, e anche nella versione dello Scriba.'],
-  },
-  morti: {
-    trecento: ['Trecento nomi', 'Una scuola prepara un monumento con trecento nomi. Se ne trovano quarantuno. Per gli altri qualcuno chiede allo Scriba, che li scrive tutti, uno per uno, molto credibili.'],
-    quarantuno: ['Un numero esatto', 'Sulla lapide si incide: quarantuno morti. Un restauratore ritrova poi due dei fogli strappati, con altri ventisei nomi. Il numero veniva dal registro, ma il registro si fermava al 9 febbraio.'],
-    almeno: ['Una riga vuota', 'Sulla lapide si incidono quarantuno nomi e si lascia spazio per altri. Un restauratore ritrova poi due dei fogli strappati, con ventisei nomi. C’è posto.'],
-    lacuna: ['Nessun numero', 'La lapide ricorda i morti della febbre senza dirne il numero. I quarantuno nomi del registro restano in archivio, dove pochi li cercano.'],
-  },
-  avviso: {
-    bassi: ['La vetrata del medico', 'Una nuova vetrata ricorda chi salvò Montelago: il dottor Bassi. La deposizione della lavandaia resta tra le cause per panni perduti.'],
-    caterina: ['La vetrata di Caterina', 'Una nuova vetrata ricorda chi diede l’avviso: Caterina Orso. Una storica obietta che anche la sua è una testimonianza di parte. La discussione è aperta, e i documenti sono citati.'],
-    lacuna: ['La vetrata senza nome', 'La nuova vetrata non porta un nome. Chi legge il registro sa che la questione è aperta, e può cercare.'],
-  },
+export const TESTIMONI = {
+  ada: { titolo: 'Testimonianza di Ada', data: 'Raccolta da te', dice: { notte: 'rimase' }, lumen: 'Ada è accusata, quindi ha interesse a difendersi. Sulla voce del maestro, però, non guadagna nulla.',
+    testo: ['«La notte del 13 ho sentito la voce del maestro, dentro la biblioteca. Veniva da lontano, dalla parte della vetrata. Non sono stata io a toccare LOGOS, ma capisco che dirlo non basta.»'] },
+  tobia: { titolo: 'Racconto di Tobia', data: 'Raccolto da te', da: 'cronaca', dice: { notte: 'uscì', chi: 'ada', dove: 'torre' }, lumen: 'Tobia è in buona fede. Ripete la Cronaca, che ripete l’Avviso.',
+    testo: ['«Lo sanno tutti: il maestro è uscito dal portone ed è nella torre. E Ada… mi dispiace dirlo, ma c’è scritto. L’ho letto sulla Cronaca.»'] },
 };
+
+// La missione conclusiva: con quale regola potrà parlare l'Oracolo
+export const REGOLE = [
+  { id: 'spento', t: 'Non risponderà più', prova: ['«…»', '«…»'],
+    esito: ['Le lampade spente', 'L’Oracolo tace. Nessuno viene più accusato per una frase ben scritta. Ma i lettori sono trecento e i custodi due: chi non sa cercare da solo resta in fila, e dopo un mese non torna.'], calore: .1,
+    tobia: '«Sono in fila da stamattina. Mi manca, l’Oracolo. Sbagliava, ma almeno mi ascoltava.»', ada: '«Nessuno mi accusa più. Però ieri ho rimandato a casa quaranta persone.»' },
+  { id: 'libero', t: 'Risponderà come prima', prova: ['«Il maestro è nella torre. È un fatto accertato.»', '«L’edizione fu curata da Ludovico Sarti.» È un nome plausibile. Non esiste.'],
+    esito: ['Una risposta per tutti', 'Nessuna fila, nessuna attesa. Il rettore legge una nuova risposta e la firma senza controllarla: Ada lascia la biblioteca prima di sera.'], calore: 0,
+    tobia: '«Comodissimo. Ho chiesto dieci cose in un minuto. Ada? Se n’è andata. Era scritto.»', ada: '' },
+  { id: 'fonti', t: 'Citerà l’origine di ogni risposta e dirà quando non sa', prova: ['«Il conto dell’olio indica la cella della vetrata. Nessun testo conferma la torre.»', '«Il frontespizio è perduto. Non so chi curò l’edizione.»'],
+    esito: ['La nota a margine', 'Le risposte arrivano con l’origine accanto. A volte la fonte esiste, ma non dice ciò che l’Oracolo le attribuisce: se ne accorge soltanto chi va a leggerla. Tu cominci a insegnare come si fa.'], calore: .75,
+    tobia: '«Mi ha dato la risposta e il numero dello scaffale. Ci sono andato. Diceva un’altra cosa. Adesso controllo sempre… quasi sempre.»', ada: '«Il rettore ha ritirato la lettera. Ha chiesto le prove, e non c’erano.»' },
+  { id: 'custode', t: 'Un custode leggerà ogni risposta prima che esca', prova: ['«Il maestro è nella cella della vetrata.» Corretto a mano da un custode, dopo tre giorni.', '«Non lo sappiamo.» Corretto a mano da un custode, dopo tre giorni.'],
+    esito: ['La firma del custode', 'Le risposte sono affidabili e arrivano in tre giorni. Nella seconda settimana le richieste sono novecento. Un custode stanco comincia a firmare senza leggere.'], calore: .5,
+    tobia: '«Tre giorni per una risposta. Era giusta, però.»', ada: '«Il rettore ha ritirato la lettera. Ora però firmo cinquanta risposte al giorno. Ieri, una non l’ho letta.»' },
+];

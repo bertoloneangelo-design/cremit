@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Palinsesto</title>
-<meta name="claude:search" content="Serious game 3D in prima persona sull'AI literacy per la secondaria di secondo grado. In una biblioteca gotica il giocatore è un archivista: attraversa archi di parole probabili, confronta documenti e ne cerca l'origine, decide quale versione di un registro del 1743 consegnare e ne vede le conseguenze. Avventura investigativa in stile dark academia, con IA simulata.">
+<meta name="claude:search" content="Avventura investigativa 3D in terza persona sull'AI literacy per la secondaria di secondo grado. Elia, apprendista archivista, cerca il maestro scomparso in una biblioteca gotica: raccoglie documenti, ne ricostruisce l'origine, sfugge alla luce dell'Oracolo, sceglie la porta sostenuta dalle prove e decide con quale regola l'IA potrà parlare. Stile dark academia, IA simulata.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="stile.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
-<canvas id="scena" tabindex="0" aria-label="Biblioteca gotica in 3D. Frecce o WASD per camminare, Q ed E per girare lo sguardo, Invio per esaminare, T per il taccuino."></canvas>
+<canvas id="scena" tabindex="0" aria-label="Biblioteca gotica in 3D. Frecce o WASD per camminare, Maiusc per correre, Q ed E per girare la vista, Invio per esaminare, T per il taccuino."></canvas>
 <div id="ombra" aria-hidden="true"></div>
 
 <main id="inizio">
   <h1>Palinsesto</h1>
+  <p class="sotto">I custodi della memoria</p>
   <p id="stato" role="status">Preparazione della biblioteca…</p>
   <button id="riprendi" class="primo" hidden>Riprendi</button>
   <button id="entra" class="primo" disabled>Entra</button>
-  <p class="aiuto tastiera">Cammina con le frecce o WASD. Trascina per guardarti intorno, oppure usa Q ed E. Premi Invio per esaminare.</p>
+  <p class="aiuto tastiera">Cammina con le frecce o WASD. Trascina per girare la vista, oppure usa Q ed E. Tieni premuto Maiusc per correre, premi Invio per esaminare.</p>
   <p class="aiuto tocco">Cammina con il cerchio in basso a sinistra. Trascina sul resto dello schermo per guardarti intorno.</p>
 </main>
 
@@ -26,7 +27,10 @@
 <p id="riga" hidden></p>
 <div id="basso"><p id="voce" role="status" hidden></p><button id="azione" class="primo" hidden></button></div>
 <div id="leva" hidden aria-hidden="true"><i></i></div>
-<div id="buio" aria-hidden="true"></div>
+<button id="corri" aria-pressed="false" hidden>Corri</button>
+<p id="fiamme" role="img" hidden></p>
+<div id="gelo" aria-hidden="true"></div>
+<div id="nero" aria-hidden="true"></div>
 <dialog id="pannello" aria-label="Pannello di gioco"></dialog>
 <noscript><p>Per giocare serve JavaScript.</p></noscript>
 <script type="module" src="gioco.js"></script>

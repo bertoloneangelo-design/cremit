@@ -262,8 +262,8 @@ function sagomaFinestra(w, dy = 0) {
   edificio.add(somma(nervo(0, .26), mat.pietra, tr), somma(mergeGeometries([nervo(PASSO, .12), nervo(-PASSO, .12)]), mat.pietra, di));
 }
 // Tramezzi in pietra: dividono la navata in sale. Il varco è largo 2 * VARCO.
-export const SOGLIE = [-13, -75, -147, -183];
-const VARCO = 2.1;
+export const SOGLIE = [-31, -111, -189];
+export const VARCO = 2.1;
 export const sagomaVarco = () => {
   const p = [new THREE.Vector2(-VARCO, 0), new THREE.Vector2(VARCO, 0)];
   for (let i = 0; i <= 24; i++) { const x = VARCO - 2 * VARCO * i / 24; p.push(new THREE.Vector2(x, 3.9 + arco(x, VARCO, VARCO * 1.7))); }
@@ -280,7 +280,7 @@ export const sagomaVarco = () => {
   edificio.add(somma(g, mat.pietra, dove), somma(bordo.clone().translate(0, 0, .42), mat.pietra, dove), somma(bordo.translate(0, 0, -.42), mat.pietra, dove));
 }
 // Luci sui pilastri, con alone sulla pietra
-const applique = [];
+export const applique = [];
 {
   const sf = [], ot = [], al = [];
   for (let i = 0; i <= CAMPATE; i++) for (const s of [-1, 1]) {
@@ -369,12 +369,12 @@ const gPag = new THREE.PlaneGeometry(.42, .56, 6, 6);
 { const p = gPag.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .5 * p.getX(i) ** 2 * 3 - .35 * p.getY(i) ** 2 + p.getX(i) * p.getY(i) * .7); gPag.computeVertexNormals(); }
 const pagine = new THREE.InstancedMesh(gPag, new THREE.MeshLambertMaterial({ map: texPagina, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: texPagina, emissiveIntensity: .2 }), PAGINE);
 pagine.frustumCulled = false; scena.add(pagine);
-for (let i = 0; i < PAGINE; i++) dati.push({ x: caso(-4.2, 4.2), y: caso(.5, 13.5), z: caso(-240, -187), a: caso(0, 6.28), v: caso(.25, .8), r: caso(.2, 1), s: caso(.75, 1.4) });
+for (let i = 0; i < PAGINE; i++) dati.push({ x: caso(-4.2, 4.2), y: caso(.5, 13.5), z: caso(-186, -113), a: caso(0, 6.28), v: caso(.25, .8), r: caso(.2, 1), s: caso(.75, 1.4) });
 const o3 = new THREE.Object3D();
 function muoviPagine(t) {
   for (let i = 0; i < PAGINE; i++) {
     const d = dati[i];
-    o3.position.set(d.x + Math.sin(t * d.v * .6 + d.a) * .55, .5 + (d.y - t * d.v * .28 % 13 + 13) % 13, d.z + Math.cos(t * d.v * .4 + d.a) * .8);
+    o3.position.set(d.x + Math.sin(t * d.v * .6 + d.a) * .55, 4.3 + (d.y - t * d.v * .28 % 9 + 9) % 9, d.z + Math.cos(t * d.v * .4 + d.a) * .8);
     o3.rotation.set(d.a + t * d.r * .5, d.a * 2 + t * d.r * .35, Math.sin(t * d.r + d.a) * .8);
     // Vicino a chi guarda le pagine rimpiccioliscono, per non coprire la vista
     o3.scale.setScalar(d.s * THREE.MathUtils.clamp((o3.position.distanceTo(camera.position) - 1) / 2.2, .001, 1)); o3.updateMatrix(); pagine.setMatrixAt(i, o3.matrix);
@@ -391,14 +391,18 @@ const CALDO = { nebbia: C('#96612f'), dens: .013, vetro: C('#ffbd4d'), cielo: C(
 const NOTTE = { nebbia: C('#10142c'), dens: .013, vetro: C('#34548f'), cielo: C('#56659c'), terra: C('#1d1512'), amb: .62, sole: C('#7c9be0'), forza: .15, raggio: C('#46609c'), macchia: .16, ragg: .02, fondo: C('#ffdcc0'), lampade: 1, espos: 1 };
 const mescola = (a, b, t, su = {}) => { for (const n in a) if (n !== 'z') su[n] = a[n].isColor ? (su[n] ||= new THREE.Color()).lerpColors(a[n], b[n], t) : a[n] + (b[n] - a[n]) * t; return su; };
 // Caldo: conoscenza che ha una fonte. Freddo: conoscenza sintetica.
-const MISTO = mescola(FREDDO, CALDO, .45), DOPO = mescola(FREDDO, CALDO, .5);
-export const futuro = calore => mescola(FREDDO, CALDO, calore, DOPO);
-const STATI = [[-10, NOTTE], [-19, FREDDO], [-69, FREDDO], [-82, CALDO], [-141, CALDO], [-153, MISTO], [-178, MISTO], [-190, DOPO], [-250, DOPO]];
+const GALLERIA = mescola(FREDDO, CALDO, .7), DOPO = mescola(FREDDO, CALDO, .8), ATRIO = mescola(NOTTE, CALDO, .3);
+export const atrio = calore => mescola(NOTTE, CALDO, calore, ATRIO);
+const STATI = [[-24, ATRIO], [-38, GALLERIA], [-100, GALLERIA], [-116, FREDDO], [-184, FREDDO], [-196, DOPO], [-250, DOPO]];
+// Buio improvviso, da 0 a 1: lo usa l'antagonista
+export const buio = { v: 0 };
 const k = {};
 function atmosfera(z) {
   let i = 0; while (i < STATI.length - 2 && z < STATI[i + 1][0]) i++;
   const [za, a] = STATI[i], [zb, b] = STATI[i + 1];
   mescola(a, b, THREE.MathUtils.smoothstep((za - z) / (za - zb), 0, 1), k);
+  const q = 1 - buio.v * .85;
+  k.nebbia.multiplyScalar(q); k.amb *= q; k.forza *= q; k.lampade *= q; k.ragg *= q; k.macchia *= q; k.vetro.multiplyScalar(q);
   scena.fog.color.copy(k.nebbia); scena.background.copy(k.nebbia); scena.fog.density = k.dens;
   mat.vetro.color.copy(k.vetro).multiplyScalar(1.15); mat.bordo.color.copy(k.vetro).lerp(C('#fff'), .35);
   cielo.color.copy(k.cielo); cielo.groundColor.copy(k.terra); cielo.intensity = k.amb * 1.5;
@@ -412,10 +416,10 @@ function atmosfera(z) {
 }
 
 // ---------- Movimento ----------
-export const io = { x: 0, z: -1.9, y: 0, p: -.3, passo: 0, vx: 0, vz: 0, attivo: false, limite: -11 };   // limite: la z oltre cui non si passa
+export const io = { x: 0, z: -1.9, y: 0, p: -.3, passo: 0, vx: 0, vz: 0, attivo: false, limite: -29, corre: false };   // limite: la z oltre cui non si passa
 const tasti = new Set(), leva = { x: 0, y: 0 };
 const libero = (x, z) => Math.abs(x) < 3.9 && z < 3 && z > io.limite && !SOGLIE.some(s => Math.abs(z - s) < .7 && Math.abs(x) > VARCO - .35) && !ostacoli.some(([a, b, c, d]) => x > a - .25 && x < b + .25 && z > c - .25 && z < d + .25);
-const MOTO = { w: [0, 1], arrowup: [0, 1], s: [0, -1], arrowdown: [0, -1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0], q: 0, e: 0 };
+const MOTO = { w: [0, 1], arrowup: [0, 1], s: [0, -1], arrowdown: [0, -1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0], q: 0, e: 0, shift: 0 };
 addEventListener('keydown', e => {
   const t = e.key.toLowerCase();
   if (!io.attivo || !(t in MOTO) || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -428,7 +432,7 @@ $('scena').addEventListener('pointerdown', e => { if (io.attivo && !presa) { pre
 $('scena').addEventListener('pointermove', e => {
   if (presa?.id !== e.pointerId) return;
   const f = 2.6 / Math.min(innerWidth, 1100);
-  io.y += (e.clientX - presa.x) * f; io.p = THREE.MathUtils.clamp(io.p + (e.clientY - presa.y) * f, -1.1, 1.25);
+  io.y += (e.clientX - presa.x) * f; io.p = THREE.MathUtils.clamp(io.p + (e.clientY - presa.y) * f, -.85, .45);
   presa.x = e.clientX; presa.y = e.clientY;
 });
 for (const n of ['pointerup', 'pointercancel']) $('scena').addEventListener(n, e => { if (presa?.id === e.pointerId) presa = null; });
@@ -449,7 +453,7 @@ function cammina(dt) {
   let l = leva.x, f = leva.y;
   for (const t of tasti) if (MOTO[t]) { l += MOTO[t][0]; f += MOTO[t][1]; }
   io.y += ((tasti.has('q') ? 1 : 0) - (tasti.has('e') ? 1 : 0)) * dt * 1.5;
-  const m = Math.max(1, Math.hypot(l, f)), c = Math.cos(io.y), s = Math.sin(io.y), V = 4.6, morbido = 1 - Math.exp(-dt * 9);
+  const m = Math.max(1, Math.hypot(l, f)), c = Math.cos(io.y), s = Math.sin(io.y), V = io.corre || tasti.has('shift') ? 5.8 : 3.5, morbido = 1 - Math.exp(-dt * 9);
   io.vx += ((l * c - f * s) / m * V - io.vx) * morbido; io.vz += ((-l * s - f * c) / m * V - io.vz) * morbido;
   const nx = io.x + io.vx * dt, nz = io.z + io.vz * dt;
   if (libero(nx, io.z)) io.x = nx; if (libero(io.x, nz)) io.z = nz;
@@ -475,6 +479,25 @@ export function qualita(v) {
 export const cambiaQualita = () => { scelta = true; qualita(!leggera); };
 addEventListener('resize', misura);
 
+// Camera in terza persona: segue alle spalle e non attraversa le pareti
+let distanza = 3.3;
+const mira = new THREE.Vector3(), verso = new THREE.Vector3();
+function inquadra(dt) {
+  const y = io.y + (io.entrato || calmo.matches ? 0 : Math.sin(tempo * .25) * .05), cp = Math.cos(io.p);
+  verso.set(-Math.sin(y) * cp, Math.sin(io.p), -Math.cos(y) * cp);
+  mira.set(io.x + Math.cos(y) * .5, 1.55, io.z - Math.sin(y) * .5);
+  let d = 3.3;
+  if (verso.x) { const lim = verso.x > 0 ? (mira.x + 4.4) / verso.x : (mira.x - 4.4) / verso.x; if (lim > 0) d = Math.min(d, lim); }
+  if (verso.y > 0) d = Math.min(d, 1.2 / verso.y);
+  for (const s of SOGLIE) {
+    const t = (mira.z - s) / verso.z;   // la camera sta in mira - verso * t
+    if (t > 0 && t < d + .6 && Math.abs(mira.x - verso.x * t) > VARCO - .4) d = Math.min(d, Math.max(.7, t - .6));
+  }
+  distanza += (d - distanza) * (d < distanza ? 1 : 1 - Math.exp(-dt * 4));
+  camera.position.copy(mira).addScaledVector(verso, -distanza);
+  camera.lookAt(mira.x + verso.x, mira.y + verso.y, mira.z + verso.z);
+}
+
 const orologio = new THREE.Clock(); let tempo = 0, lenti = 0, contati = 0;
 export const ciclo = [];   // funzioni (tempo, dt) chiamate a ogni fotogramma
 function fotogramma() {
@@ -485,16 +508,14 @@ function fotogramma() {
     // Se il dispositivo fatica, passa da solo alla grafica leggera
     if (!scelta && !leggera && grezzo < 1 && ++contati < 150) { if (grezzo > .045) lenti++; if (contati === 149 && lenti > 75) qualita(true); }
   }
-  const ondeggia = calmo.matches ? 0 : Math.sin(io.passo * 3.4) * .025;
-  camera.position.set(io.x, 1.68 + ondeggia, io.z);
-  camera.rotation.set(io.p, io.y + (io.entrato || calmo.matches ? 0 : Math.sin(tempo * .25) * .04), 0);
+  inquadra(dt);
   atmosfera(io.z);
   sole.position.set(-8, 12, io.z + 4); sole.target.position.set(4, 0, io.z - 2);
-  fondo.position.z = io.z - 115; velo.position.z = io.z - 90; pagine.visible = io.z < -150; polvere.position.set(0, 0, io.z - 8 + (tempo * .12) % 3); polvere.position.y = Math.sin(tempo * .2) * .3;
+  fondo.position.z = io.z - 115; velo.position.z = io.z - 90; pagine.visible = io.z < -80 && io.z > -200; polvere.position.set(0, 0, io.z - 8 + (tempo * .12) % 3); polvere.position.y = Math.sin(tempo * .2) * .3;
   const guarda = Math.cos(io.y) >= 0 ? -1 : 1, c = Math.round((PASSO * 1.5 - io.z) / PASSO);
   vicine.forEach((l, i) => { const n = THREE.MathUtils.clamp(c + (i >> 1) * -guarda, 0, CAMPATE), p = applique[n * 2 + i % 2]; l.position.set(p.x * .86, p.y + .1, p.z); });
   const f = 1 + (Math.sin(tempo * 11) + Math.sin(tempo * 17.3) + Math.sin(tempo * 5.1)) * .045;
-  luceCandela.intensity = 9 * f; fiamma.scale.set(1, f, 1);
+  luceCandela.intensity = 9 * f * (1 - buio.v); fiamma.scale.set(1, f, 1);
   if (pagine.visible) muoviPagine(tempo + 20);
   for (const f of ciclo) f(tempo, dt);
   leggera ? renderer.render(scena, camera) : composer.render();
